@@ -189,6 +189,17 @@ body.paint-on .srow, body.paint-on .quick-row { cursor:pointer; }
 .mode-pan { display:grid; grid-template-columns:auto 1fr auto 1fr; gap:6px; align-items:center; margin-top:8px; font-size:13px; }
 .grp-h { font-size:13px; font-weight:800; color:var(--accent); margin:10px 0 2px; padding:6px 10px; background:var(--accent-soft); border-radius:10px; }
 .ratio input { width:110px; text-align:right; font-weight:800; color:var(--accent); font-size:18px; }
+.rl-search { margin-bottom:6px; }
+.rl-fh { display:flex; align-items:center; gap:4px; margin-top:12px; padding:6px 8px; background:var(--accent-soft); color:var(--accent); border-radius:12px; font-weight:800; font-size:14px; }
+.rl-fh .t { flex:1; min-width:0; overflow-wrap:anywhere; padding:4px 2px; }
+.ib { border:0; background:transparent; color:inherit; font-size:15px; padding:6px 7px; min-width:30px; }
+.ib.del { color:var(--danger); }
+.rl-items { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px; }
+.rl-items.mg { grid-template-columns:1fr; }
+.rl-it { border:1.5px solid var(--line); background:var(--field); color:var(--text); border-radius:12px; padding:12px 10px; font-size:14px; font-weight:650; text-align:left; overflow-wrap:anywhere; min-width:0; }
+.rl-it.on { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
+.rl-mg { display:flex; align-items:center; gap:4px; } .rl-mg .rl-it { flex:1; } .rl-mg select { width:96px; padding:8px 4px; font-size:12px; }
+body.paint-on .nums input, body.paint-on .nums button { pointer-events:none; } body.paint-on .nums { cursor:pointer !important; }
 </style>
 </head>
 <body>
@@ -202,14 +213,17 @@ body.paint-on .srow, body.paint-on .quick-row { cursor:pointer; }
 
 <div class="card">
   <h3>📂 สูตรที่บันทึกไว้</h3>
-  <select id="saved" onchange="loadRecipe()"><option value="">เลือกสูตรที่บันทึกไว้</option></select>
-  <button class="b red" onclick="deleteRecipe()">🗑️ ลบสูตรที่เลือก</button>
+  <select id="saved" onchange="loadRecipe()" style="display:none"><option value=""></option></select>
+  <input type="search" id="rq" class="rl-search" placeholder="🔍 ค้นหาสูตร..." oninput="rq=this.value;renderRecipeList()">
+  <div style="display:flex;gap:8px;margin:8px 0"><button class="b ghost" style="flex:1" onclick="fldAdd()">+ เพิ่มหมวด</button><button class="b ghost" id="rm-btn" style="flex:1" onclick="recToggleManage()">✏️ จัดการ / จัดเรียง</button></div>
+  <div id="rlist"></div>
 </div>
 
 <div class="card">
   <h3>⚖️ วัตถุดิบ (กรัม)</h3>
   <button class="scan-open" onclick="openScan()">📷 สแกนสูตรจากสมุด / รูปภาพ</button>
   <input type="text" id="recipe-name" data-color="recipeTitle" placeholder="ชื่อสูตร เช่น ซอสสูตรลับ">
+  <select id="recipe-folder" onchange="dirty=true" style="margin-bottom:14px"><option value="">หมวดสูตร: ไม่มีหมวด</option></select>
   <div class="mode-box">
     <label for="recipe-mode">โหมดการคำนวณ</label>
     <select id="recipe-mode" onchange="onModeChange(this.value)"><option value="C">C · มาตรฐานทั่วไป</option><option value="A">A · แยกซอสเบส / ผักสดซอย</option><option value="B">B · คำนวณตามจำนวนเสิร์ฟ</option></select>
@@ -222,6 +236,7 @@ body.paint-on .srow, body.paint-on .quick-row { cursor:pointer; }
     <div id="mode-b" class="mode-pan" style="display:none"><span>สูตรเดิมได้</span><input type="number" inputmode="decimal" step="any" id="cfg-sb" placeholder="เสิร์ฟ" oninput="onCfg()"><span>เป้าหมาย</span><input type="number" inputmode="decimal" step="any" id="cfg-st" placeholder="เสิร์ฟ" oninput="onCfg('st')"></div>
   </div>
   <div class="last" id="last"></div>
+  <div id="pb-recipe" class="paintbar"></div>
   <div class="recipe-scroll"><div class="heads"><div class="n">ชื่อวัตถุดิบ</div><div>น้ำหนักสูตรเดิม (g.)</div><div class="r">น้ำหนักสูตรปรับ (g.)</div><div></div></div>
   <div id="list"></div></div>
   <div class="ratio"><span>ตัวคูณสูตร ×</span><input type="number" inputmode="decimal" step="any" min="0" id="ratio-input" value="1" oninput="onRatioInput(this.value)"></div>
@@ -471,10 +486,12 @@ function herbRatio() {
 const rowRatio = r => isHerb(r) ? herbRatio() : ratio;
 const newW = r => r.orig === "" ? "" : fmt(num(r.orig) * rowRatio(r));
 
+const rowIc = r => { try { return itemColor(r) || ""; } catch (e) { return ""; } };
+function recipeTap(i) { if (!paintCat || !rows[i]) return; if (paintCat === "__erase") delete rows[i].cat; else rows[i].cat = paintCat; dirty = true; render(); }
 function rowHtml(i) {
-  const r = rows[i];
-  return `<div class="nums" ${DRAG} data-kind="recipe" data-index="${i}" ondragstart="dragStart(event,'recipe',${i})" ondragover="dragOver(event)" ondrop="dropRow(event,'recipe',${i})" ondragend="dragEnd(event)">
-      <input class="nm" data-color="recipeName" type="text" value="${esc(r.name)}" placeholder="ชื่อวัตถุดิบ" oninput="rows[${i}].name=this.value;dirty=true">
+  const r = rows[i], ic = rowIc(r);
+  return `<div class="nums" onclick="recipeTap(${i})" ${DRAG} data-kind="recipe" data-index="${i}" ondragstart="dragStart(event,'recipe',${i})" ondragover="dragOver(event)" ondrop="dropRow(event,'recipe',${i})" ondragend="dragEnd(event)">
+      <input class="nm" data-color="recipeName"${ic ? ` data-ic="${esc(ic)}"` : ""} type="text" value="${esc(r.name)}" placeholder="ชื่อวัตถุดิบ" oninput="rows[${i}].name=this.value;dirty=true">
       <input class="o" data-color="recipeOrig" type="number" inputmode="decimal" step="any" id="o${i}" value="${r.orig === '' ? '' : r.orig}" placeholder="g." oninput="onOrig(${i},this.value)">
       <input class="r" data-color="recipeNew" type="number" inputmode="decimal" step="any" id="n${i}" value="${newW(r)}" placeholder="g." oninput="onNew(${i},this.value)">
       <div class="row-actions"><button title="เลื่อนขึ้น" onclick="moveRow('recipe',${i},-1)">↑</button><button title="เลื่อนลง" onclick="moveRow('recipe',${i},1)">↓</button>${rcfg.mode === "A" ? `<button title="ย้ายกลุ่ม" onclick="toggleGrp(${i})">⇄</button>` : ""}<button class="del" title="ลบแถว" onclick="removeRow(${i})">🗑️</button></div>
@@ -559,7 +576,7 @@ function onCfg(src) {
 function onModeChange(m) { rcfg.mode = m; dirty = true; render(); }
 function toggleGrp(i) { rows[i].grp = rows[i].grp === "herb" ? "base" : "herb"; dirty = true; render(); }
 function addRow(g) { rows.push({ name: "", orig: "", grp: g === "herb" ? "herb" : "base" }); dirty = true; render(); }
-function removeRow(i) { rows.splice(i, 1); dirty = true; render(); }
+function removeRow(i) { if (!confirm("ลบ \"" + ((rows[i] && rows[i].name) || "แถวนี้") + "\" ออกจากสูตรหรือไม่?")) return; rows.splice(i, 1); dirty = true; render(); }
 function resetRatio() { ratio = 1; render(); }
 function setLast(t) { document.getElementById("last").textContent = t || ""; }
 
@@ -568,6 +585,84 @@ function clearAll() {
   document.getElementById("recipe-name").value = "";
   document.getElementById("saved").value = "";
   setLast(""); addRow(); dirty = false;
+  document.getElementById("recipe-folder").value = ""; renderRecipeList();
+}
+
+const RM_KEY = "recipe_meta_v1";
+let rmeta = { folders: [], order: [], collapsed: {} }; try { rmeta = Object.assign(rmeta, JSON.parse(localStorage.getItem(RM_KEY) || "{}")); } catch (e) {}
+let rmanage = false, rq = "", _rn = [], _fn = [];
+const rmSave = () => { try { localStorage.setItem(RM_KEY, JSON.stringify(rmeta)); } catch (e) {} };
+const recFolder = (s, n) => (s[n] && s[n].folder) || "";
+function recFolders(s) { const f = rmeta.folders.slice(); Object.keys(s).forEach(n => { const x = recFolder(s, n); if (x && !f.includes(x)) f.push(x); }); return f; }
+function recOrdered(s) { const o = rmeta.order; return Object.keys(s).sort((a, b) => { const i = o.indexOf(a), j = o.indexOf(b); return (i < 0 ? 1e6 : i) - (j < 0 ? 1e6 : j); }); }
+function renderRecipeList() {
+  const box = document.getElementById("rlist"); if (!box) return;
+  const s = getSaved(), all = recOrdered(s), folders = recFolders(s), cur = document.getElementById("saved").value, q = rq.trim().toLowerCase();
+  _rn = []; _fn = folders;
+  const item = n => {
+    _rn.push(n); const k = _rn.length - 1, on = n === cur ? " on" : "";
+    if (!rmanage) return `<button class="rl-it${on}" onclick="recOpen(${k})">${esc(n)}</button>`;
+    const f = recFolder(s, n);
+    return `<div class="rl-mg"><button class="rl-it${on}" onclick="recOpen(${k})">${esc(n)}</button><select onchange="recSetFolder(${k},this.value)"><option value="">ไม่มีหมวด</option>${folders.map((x, j) => `<option value="${j}"${x === f ? " selected" : ""}>${esc(x)}</option>`).join("")}</select><button class="ib" onclick="recMove(${k},-1)">↑</button><button class="ib" onclick="recMove(${k},1)">↓</button><button class="ib del" onclick="recDel(${k})">🗑️</button></div>`;
+  };
+  const groups = folders.map((f, j) => ({ f, j, names: all.filter(n => recFolder(s, n) === f) }));
+  groups.push({ f: "", j: -1, names: all.filter(n => !recFolder(s, n)) });
+  let h = "";
+  groups.forEach(g => {
+    const names = q ? g.names.filter(n => n.toLowerCase().includes(q)) : g.names;
+    if ((q && !names.length) || (!g.f && !names.length)) return;
+    const col = !q && rmeta.collapsed[g.f || "__none"];
+    h += `<div class="rl-fh"><button class="ib" onclick="recFold(${g.j})">${col ? "▶" : "▼"}</button><div class="t" onclick="recFold(${g.j})">${g.f ? "📁 " + esc(g.f) : "📄 ไม่มีหมวด"} (${g.names.length})</div>${rmanage && g.f ? `<button class="ib" onclick="fldMove(${g.j},-1)">↑</button><button class="ib" onclick="fldMove(${g.j},1)">↓</button><button class="ib" onclick="fldRename(${g.j})">✏️</button><button class="ib del" onclick="fldDel(${g.j})">🗑️</button>` : ""}</div>`;
+    if (!col) h += `<div class="rl-items${rmanage ? " mg" : ""}">${names.length ? names.map(item).join("") : '<div class="empty">ยังไม่มีสูตร</div>'}</div>`;
+  });
+  box.innerHTML = h || '<div class="empty">ยังไม่มีสูตรที่บันทึกไว้</div>';
+  const mb = document.getElementById("rm-btn"); if (mb) mb.textContent = rmanage ? "✅ เสร็จสิ้น" : "✏️ จัดการ / จัดเรียง";
+}
+function recToggleManage() { rmanage = !rmanage; renderRecipeList(); }
+function recFold(j) { const k = j < 0 ? "__none" : _fn[j]; rmeta.collapsed[k] = !rmeta.collapsed[k]; rmSave(); renderRecipeList(); }
+function recOpen(k) {
+  if (dirty && !confirm("มีการแก้ไขที่ยังไม่ได้บันทึก เปลี่ยนไปสูตรอื่นเลยหรือไม่?")) return;
+  document.getElementById("saved").value = _rn[k]; loadRecipe();
+}
+function recTouch(n, f) { const s = getSaved(); if (!s[n]) return; s[n].folder = f; s[n].at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} syncPush(n); }
+function recSetFolder(k, v) {
+  const n = _rn[k]; recTouch(n, v === "" ? "" : _fn[+v]);
+  if (document.getElementById("saved").value === n) document.getElementById("recipe-folder").value = v === "" ? "" : _fn[+v];
+  renderRecipeList();
+}
+function recMove(k, d) {
+  const n = _rn[k], s = getSaved(), arr = recOrdered(s), f = recFolder(s, n), inF = arr.filter(x => recFolder(s, x) === f), a = inF.indexOf(n), b = a + d;
+  if (b < 0 || b >= inF.length) return;
+  const i = arr.indexOf(inF[a]), j = arr.indexOf(inF[b]); [arr[i], arr[j]] = [arr[j], arr[i]];
+  rmeta.order = arr; rmSave(); renderRecipeList();
+}
+function recDel(k) {
+  const n = _rn[k]; if (!confirm("ลบสูตร \"" + n + "\" ถาวรหรือไม่?")) return;
+  const s = getSaved(); delete s[n]; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  rmeta.order = rmeta.order.filter(x => x !== n); rmSave(); syncDelete(n);
+  const open = document.getElementById("saved").value;
+  if (open === n) { updateList(); clearAll(); } else updateList(open);
+}
+function fldAdd() {
+  const nm = (prompt("ชื่อหมวดสูตรใหม่ (เช่น ซอส, ขนม, น้ำจิ้ม)") || "").trim(); if (!nm) return;
+  if (recFolders(getSaved()).includes(nm)) return alert("มีหมวดชื่อนี้แล้ว");
+  rmeta.folders.push(nm); rmSave(); updateList(document.getElementById("saved").value);
+}
+function fldMove(j, d) {
+  const f = recFolders(getSaved()), k = j + d; if (k < 0 || k >= f.length) return;
+  [f[j], f[k]] = [f[k], f[j]]; rmeta.folders = f; rmSave(); renderRecipeList();
+}
+function fldRename(j) {
+  const old = _fn[j], nm = (prompt("เปลี่ยนชื่อหมวด", old) || "").trim(); if (!nm || nm === old) return;
+  if (_fn.includes(nm)) return alert("มีหมวดชื่อนี้แล้ว");
+  const s = getSaved(); Object.keys(s).forEach(n => { if (recFolder(s, n) === old) recTouch(n, nm); });
+  rmeta.folders = _fn.map(x => x === old ? nm : x); rmeta.collapsed[nm] = rmeta.collapsed[old]; delete rmeta.collapsed[old]; rmSave();
+  updateList(document.getElementById("saved").value);
+}
+function fldDel(j) {
+  const f = _fn[j]; if (!confirm("ลบหมวด \"" + f + "\" ? สูตรในหมวดนี้จะไม่ถูกลบ แต่จะย้ายไปอยู่ \"ไม่มีหมวด\"")) return;
+  const s = getSaved(); Object.keys(s).forEach(n => { if (recFolder(s, n) === f) recTouch(n, ""); });
+  rmeta.folders = _fn.filter(x => x !== f); rmSave(); updateList(document.getElementById("saved").value);
 }
 
 function getSaved() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
@@ -577,7 +672,7 @@ function saveRecipe() {
   if (!name) return alert("กรุณาตั้งชื่อสูตรก่อนบันทึก");
   if (!rows.length) return alert("กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 ช่อง");
   const s = getSaved();
-  s[name] = { rows: rows.map(r => ({ name: r.name, orig: r.orig, grp: r.grp || "base" })), ratio: ratio, cfg: { ...rcfg }, at: Date.now() };
+  s[name] = { rows: rows.map(r => ({ name: r.name, orig: r.orig, grp: r.grp || "base", cat: r.cat || undefined })), ratio: ratio, cfg: { ...rcfg }, folder: document.getElementById("recipe-folder").value, at: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { return alert("บันทึกไม่สำเร็จ"); }
   updateList(name);
   dirty = false; syncPush(name);
@@ -592,6 +687,10 @@ function updateList(sel) {
     const o = document.createElement("option"); o.value = o.textContent = n; el.appendChild(o);
   });
   if (sel) el.value = sel;
+  const fs = document.getElementById("recipe-folder"), fv = fs.value;
+  fs.innerHTML = '<option value="">หมวดสูตร: ไม่มีหมวด</option>' + recFolders(getSaved()).map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+  fs.value = fv;
+  renderRecipeList();
 }
 
 function loadRecipe() {
@@ -600,13 +699,14 @@ function loadRecipe() {
   if (!n || !s[n]) return;
   const d = s[n];
   const list = Array.isArray(d) ? d : d.rows;   // รองรับข้อมูลรูปแบบเก่า
-  rows = list.map(r => ({ name: r.name, orig: r.orig, grp: r.grp === "herb" ? "herb" : "base" }));
+  rows = list.map(r => ({ name: r.name, orig: r.orig, grp: r.grp === "herb" ? "herb" : "base", cat: r.cat }));
+  document.getElementById("recipe-folder").value = (!Array.isArray(d) && d.folder) || "";
   rcfg = Object.assign({ mode: "C", x: "", y: "", sb: "", st: "" }, (!Array.isArray(d) && d.cfg) || {});
   ratio = (!Array.isArray(d) && d.ratio > 0) ? d.ratio : 1;
   dirty = false;
   document.getElementById("recipe-name").value = n;
   setLast(d.at ? "บันทึกล่าสุด: " + new Date(d.at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "");
-  render();
+  render(); renderRecipeList();
 }
 
 function deleteRecipe() {
@@ -1083,7 +1183,7 @@ function renderPaintBars(){
   const title = paintCat ? "👆 แตะรายการเพื่อลงสี · กดปุ่มที่เลือกซ้ำเพื่อปิดโหมดลงสี" : (cats.length ? "🎨 เติมสีชื่อรายการ: เลือกหมวดสี แล้วแตะรายการที่ต้องการ" : "ยังไม่มีหมวดสี กด ⚙️ เพื่อเพิ่ม");
   const chips = cats.map(c => `<button class="pchip${paintCat===c.id?" on":""}" style="background:${esc(okHex(c.color)?c.color:"#ddd")};color:${inkOn(c.color)||"#1f2937"}" onclick="setPaint('${c.id}')">${esc(c.name || "(ไม่มีชื่อ)")}</button>`).join("");
   const html = `<div class="pb-title">${title}</div><div class="pb-chips">${chips}<button class="pchip plain${paintCat==="__erase"?" on":""}" onclick="setPaint('__erase')">🧽 ลบสี</button><button class="pchip plain" onclick="showTab('settings');setTimeout(()=>{const c=$('cat-card');if(c)c.scrollIntoView();},60)">⚙️ แก้หมวด</button></div>`;
-  ["pb-stock","pb-quick"].forEach(id => { const el = $(id); if (el) el.innerHTML = html; });
+  ["pb-stock","pb-quick","pb-recipe"].forEach(id => { const el = $(id); if (el) el.innerHTML = html; });
 }
 function paintRow(i){
   const it = stock[i]; if (!it) return; const c = itemColor(it);
@@ -1344,7 +1444,7 @@ function mergeInitial() {
   Object.values(remote).forEach(d => {
     if (!d || !d.name || !d.rows) return;
     const l = s[d.name];
-    if (!l || (d.at || 0) > (l.at || 0)) { s[d.name] = { rows: d.rows, ratio: d.ratio > 0 ? d.ratio : 1, cfg: d.cfg || null, at: d.at || 0 }; if (d.name === cur) rl = d.name; }
+    if (!l || (d.at || 0) > (l.at || 0)) { s[d.name] = { rows: d.rows, ratio: d.ratio > 0 ? d.ratio : 1, cfg: d.cfg || null, folder: d.folder || "", at: d.at || 0 }; if (d.name === cur) rl = d.name; }
   });
   Object.keys(s).forEach(n => { const r = remote[keyOf(n)]; if (!r || s[n].at > (r.at || 0)) up.push(n); });
   putLocal(s); updateList(cur); if (rl) maybeReload(rl); up.forEach(syncPush);
@@ -1356,7 +1456,7 @@ function applyRemote(k) {
   if (d && d.name && d.rows) {
     const l = s[d.name];
     if (l && (l.at || 0) >= (d.at || 0)) return;
-    s[d.name] = { rows: d.rows, ratio: d.ratio > 0 ? d.ratio : 1, cfg: d.cfg || null, at: d.at || 0 };
+    s[d.name] = { rows: d.rows, ratio: d.ratio > 0 ? d.ratio : 1, cfg: d.cfg || null, folder: d.folder || "", at: d.at || 0 };
     putLocal(s); updateList(cur);
     if (d.name === cur) maybeReload(d.name); else toast("สูตร \"" + d.name + "\" อัปเดตจากเครื่องอื่น");
   } else {
@@ -1375,7 +1475,7 @@ function maybeReload(name) {
 function syncPush(name) {
   if (!es) return;
   const d = getSaved()[name]; if (!d || Array.isArray(d)) return;
-  fetch(base() + "/" + keyOf(name) + ".json", { method: "PUT", body: JSON.stringify({ name: name, rows: d.rows, ratio: d.ratio, cfg: d.cfg || null, at: d.at }) })
+  fetch(base() + "/" + keyOf(name) + ".json", { method: "PUT", body: JSON.stringify({ name: name, rows: d.rows, ratio: d.ratio, cfg: d.cfg || null, folder: d.folder || "", at: d.at }) })
     .catch(() => setSync("🔴 ส่งข้อมูลไม่สำเร็จ จะซิงค์ใหม่เมื่อเชื่อมต่อ"));
 }
 function syncDelete(name) {
