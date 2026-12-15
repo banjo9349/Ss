@@ -314,8 +314,57 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
 @media(min-width:760px){.stock-dashboard .srow{min-width:700px}.stock-dashboard .srow.shead{min-width:700px}}
 
 </style>
+<script>
+/* Ss startup recovery: remove only this app's old Service Worker/cache once.
+   LocalStorage (recipes, stock and settings) is deliberately untouched. */
+(function () {
+  if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  const marker = "ss_sw_recovery_20261216";
+  try { if (sessionStorage.getItem(marker) === "done") return; } catch (_) {}
+  navigator.serviceWorker.getRegistrations().then(async function (regs) {
+    const base = new URL("./", location.href).href;
+    const own = regs.filter(function (reg) {
+      const script = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || "";
+      return reg.scope.startsWith(base) && /\/sw\.js(?:\?|$)/.test(script);
+    });
+    const controllerIsOurs = !!(navigator.serviceWorker.controller &&
+      /\/sw\.js(?:\?|$)/.test(navigator.serviceWorker.controller.scriptURL || ""));
+    if (!own.length && !controllerIsOurs) return;
+    try { sessionStorage.setItem(marker, "done"); } catch (_) {}
+    await Promise.all(own.map(function (reg) { return reg.unregister(); }));
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(function (key) {
+        return key.startsWith("recipe-app-");
+      }).map(function (key) { return caches.delete(key); }));
+    }
+    location.reload();
+  }).catch(function () {});
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>\n</head>
 <body>
+<div id="ss-startup-error" role="alert" style="display:none;position:fixed;z-index:99999;left:12px;right:12px;top:12px;padding:14px;border-radius:12px;background:#7f1d1d;color:#fff;font:14px/1.5 sans-serif;white-space:pre-wrap"></div>
+<script>
+window.addEventListener("error", function (event) {
+  const box = document.getElementById("ss-startup-error");
+  if (!box) return;
+  box.style.display = "block";
+  box.textContent = "แอปพบข้อผิดพลาดระหว่างเริ่มทำงาน\n" +
+    (event.message || "Unknown error") +
+    (event.filename ? "\n" + event.filename.split("/").pop() : "") +
+    (event.lineno ? ":" + event.lineno : "");
+});
+window.addEventListener("unhandledrejection", function (event) {
+  const box = document.getElementById("ss-startup-error");
+  if (!box) return;
+  box.style.display = "block";
+  const reason = event.reason;
+  box.textContent = "แอปพบข้อผิดพลาดระหว่างโหลดข้อมูล\n" +
+    (reason && reason.message ? reason.message : String(reason || "Unknown error"));
+});
+</script>
+
 
 <header>
   <h1 id="hd-title">🍳 ปรับสัดส่วนสูตร</h1>
@@ -1837,29 +1886,8 @@ function importBackup(input){const f=input.files&&input.files[0];input.value="";
 
 renderStock(); renderStockLedger(); renderProductionHistory(); applyAllColors(); updateProductionSummary();
 
- if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  let refreshing = false;
-  navigator.serviceWorker.register("./sw.js").then(reg => {
-    reg.update().catch(() => {});
-    reg.addEventListener("updatefound", () => {
-      const worker = reg.installing;
-      if (!worker) return;
-      worker.addEventListener("statechange", () => {
-        if (worker.state === "installed" && navigator.serviceWorker.controller) {
-          if (confirm("มีแอปเวอร์ชันใหม่แล้ว ต้องการอัปเดตตอนนี้หรือไม่?")) {
-            worker.postMessage({ type: "SKIP_WAITING" });
-          }
-        }
-      });
-    });
-  }).catch(() => {});
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!refreshing) {
-      refreshing = true;
-      location.reload();
-    }
-  });
- }
+ // Recovery build: do not register the legacy worker again.
+ // A one-time cleanup in the document head removes the stale app worker/cache.
 
 /* ===== ซิงค์ทีม (Firebase Realtime Database ผ่าน REST + SSE) ===== */
 let es = null, syncCfg = { url: "", team: "" }, remote = {};
