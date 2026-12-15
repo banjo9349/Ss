@@ -239,8 +239,82 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
 @media(min-width:760px){body{padding-left:22px;padding-right:22px}.card{padding:20px}.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabbar{bottom:10px;border:1px solid var(--line);border-radius:16px;padding:7px 12px}.tabbar button{font-size:12px}.tabbar button span{display:inline-block;margin-right:6px;vertical-align:middle}body{padding-bottom:100px}}
 @media(max-width:520px){body{padding-left:10px;padding-right:10px}.home-welcome{padding:15px}.home-welcome h2{font-size:22px}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-tile{min-height:112px;padding:13px}.home-tile b{font-size:13px}.home-tile small{font-size:10px}.section-head{align-items:flex-start}.recipe-scroll .heads,.recipe-scroll .nums{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) 52px}.nums .row-actions{grid-template-columns:repeat(2,24px)}.nums .row-actions button{width:24px}}
 
+
+
+/* ===== Spreadsheet-like editing and compact formatting controls ===== */
+.paintbar{display:none;position:relative;top:auto}
+.paintbar.open{display:block}
+.format-toggle{width:100%;margin:8px 0 4px;text-align:left}
+.sheet-tools{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.sheet-tools .b{flex:1;min-width:105px;font-size:12px;padding:8px 7px}
+.settings-fold>summary{cursor:pointer;font-weight:750;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.settings-fold>summary::-webkit-details-marker{display:none}
+.settings-fold>summary:after{content:"＋";color:var(--accent);font-size:18px}
+.settings-fold[open]>summary:after{content:"−"}
+.settings-fold[open]>summary{margin-bottom:14px}
+.nums input,.srow input,.quick-row input{font-variant-numeric:tabular-nums}
+.nums:focus-within,.srow:focus-within,.quick-row:focus-within{outline:2px solid var(--accent);outline-offset:-1px;border-radius:8px}
+.sheet-tools .b:active{transform:scale(.98)}
+@media(min-width:760px){body{max-width:1180px}.tabbar{max-width:1180px}.recipe-scroll .heads,.recipe-scroll .nums{grid-template-columns:minmax(220px,1.4fr) minmax(130px,1fr) minmax(130px,1fr) 90px}.field-scroll .srow{min-width:700px}.quick-head,.quick-row{min-width:500px}}
+
+/* ===== Excel workbook template workspace ===== */
+.excel-workspace{margin-top:12px}
+.excel-workspace .excel-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.excel-workspace .excel-toolbar .b{flex:1;min-width:110px}
+.excel-file-label{display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--accent);border-radius:11px;padding:12px;background:var(--accent-soft);font-weight:700;cursor:pointer}
+.excel-file-label input{display:none}
+.excel-sheet-tabs{display:flex;gap:6px;overflow:auto;padding:4px 0 8px}
+.excel-sheet-tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:9px;padding:7px 11px;font-size:12px}
+.excel-sheet-tabs button.active{background:var(--accent-soft);border-color:var(--accent);font-weight:800}
+.excel-formula-row{display:grid;grid-template-columns:minmax(58px,78px) 1fr auto;gap:6px;align-items:center;margin:8px 0}
+.excel-formula-row input{min-width:0}
+.excel-grid-wrap{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:10px;background:var(--card);overscroll-behavior:contain}
+.excel-grid{border-collapse:separate;border-spacing:0;min-width:max-content;font-size:12px;color:#222;background:#fff}
+.excel-grid th,.excel-grid td{border-right:1px solid #d8dce2;border-bottom:1px solid #d8dce2;min-width:88px;height:31px;padding:5px 7px;white-space:pre-wrap;vertical-align:middle;position:relative}
+.excel-grid thead th{position:sticky;top:0;z-index:3;background:#f1f3f5;color:#59616b;text-align:center;font-weight:700;min-width:42px}
+.excel-grid tbody th{position:sticky;left:0;z-index:2;background:#f1f3f5;color:#59616b;text-align:center;min-width:42px}
+.excel-grid td.selected{outline:2px solid #f97316;outline-offset:-2px;z-index:1}
+.excel-grid td.formula-cell:after{content:"fx";position:absolute;right:3px;top:1px;font-size:8px;color:#2563eb;opacity:.7}
+.excel-grid td:focus{outline:2px solid #f97316;outline-offset:-2px}
+.excel-format-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;background:var(--field);border-radius:10px;margin:8px 0}
+.excel-format-tools label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.excel-format-tools input[type=color]{width:34px;height:30px;padding:2px}
+.excel-format-tools select{width:auto;min-width:100px;padding:6px}
+.excel-merge-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.excel-merge-row input{width:105px;min-width:80px}
+.excel-note{font-size:11px;color:var(--muted);line-height:1.55;margin:8px 0}
+@media(min-width:760px){.excel-grid-wrap{max-height:68vh}.excel-grid th,.excel-grid td{min-width:105px}}
+
+
+/* ===== Compact row controls and configurable stock-unit conversion ===== */
+.recipe-issue-details{margin:2px 0 6px;padding:0;background:transparent;border-radius:8px;font-size:11px}
+.recipe-issue-details>summary{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:10px;cursor:pointer}
+.recipe-issue-details[open]{padding:6px 8px;background:var(--field)}
+.recipe-issue-details .recipe-issue-line{padding:5px 0 2px;flex-wrap:wrap}
+.recipe-row-menu{position:relative;margin:0;padding:0;background:transparent;font-size:12px}
+.recipe-row-menu>summary,.stock-item-menu>summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:30px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-size:20px;line-height:1}
+.recipe-row-menu>summary::-webkit-details-marker,.stock-item-menu>summary::-webkit-details-marker{display:none}
+.recipe-row-menu-content{position:absolute;right:0;top:36px;z-index:25;min-width:128px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.recipe-row-menu-content button,.stock-row-actions button{display:block;width:100%;border:0;background:transparent;color:var(--text);text-align:left;padding:8px;border-radius:7px;font-size:12px}
+.recipe-row-menu-content button:active,.stock-row-actions button:active{background:var(--accent-soft)}
+.recipe-row-menu-content button.danger,.stock-row-actions button.danger{color:var(--danger)}
+.stock-row-wrap{border-bottom:1px solid var(--line);padding:4px 0}
+.stock-dashboard .srow{grid-template-columns:minmax(120px,1.5fr) minmax(65px,.7fr) minmax(65px,.7fr) minmax(65px,.7fr) 34px;min-width:510px}
+.stock-dashboard .srow.shead{min-width:510px}
+.stock-item-menu{position:relative;margin:0;padding:0;background:transparent;font-size:12px}
+.stock-item-menu[open]{grid-column:1/-1}
+.stock-item-menu-content{position:static;width:100%;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.stock-conversion label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.stock-conversion input{width:100%;padding:8px}
+.stock-conversion input:disabled{opacity:.55}
+.stock-conversion small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:5px}
+.stock-row-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.stock-row-actions button:last-child{grid-column:1/-1}
+.stock-row-actions button{border:1px solid var(--line);text-align:center}
+@media(min-width:760px){.stock-dashboard .srow{min-width:700px}.stock-dashboard .srow.shead{min-width:700px}}
+
 </style>
-</head>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>\n</head>
 <body>
 
 <header>
@@ -294,7 +368,9 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
     <div id="mode-b" class="mode-pan" style="display:none"><span>สูตรเดิมได้</span><input type="number" inputmode="decimal" step="any" id="cfg-sb" placeholder="เสิร์ฟ" oninput="onCfg()"><span>เป้าหมาย</span><input type="number" inputmode="decimal" step="any" id="cfg-st" placeholder="เสิร์ฟ" oninput="onCfg('st')"></div>
   </div>
   <div class="last" id="last"></div>
+  <button class="b ghost compact format-toggle" type="button" onclick="togglePaintTools('pb-recipe')">🎨 จัดรูปแบบรายการ</button>
   <div id="pb-recipe" class="paintbar"></div>
+  <div class="sheet-tools"><button class="b ghost compact" onclick="copyTableData('recipe')">คัดลอกตาราง</button><button class="b ghost compact" onclick="pasteTableData('recipe')">วางจาก Excel</button></div>
   <div class="recipe-scroll"><div class="heads"><div class="n">ชื่อวัตถุดิบ</div><div>น้ำหนักสูตรเดิม (g.)</div><div class="r">น้ำหนักสูตรปรับ (g.)</div><div></div></div>
   <div id="list"></div></div>
   <div class="ratio"><span>ตัวคูณสูตร ×</span><input type="number" inputmode="decimal" step="any" min="0" id="ratio-input" value="1" oninput="onRatioInput(this.value)"></div>
@@ -331,8 +407,10 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
     </div>
     <div class="stock-tools"><input id="stock-search" type="search" placeholder="ค้นหาวัตถุดิบ..." oninput="renderStock()"><button class="b ghost compact" onclick="openScan('stock')">สแกนรายการ</button></div>
     <div class="stock-actions"><button class="b save compact" onclick="openReceipt()">📥 รับเข้าจากบิล</button><button class="b ghost compact" onclick="importFromRecipes()">ดึงจากสูตร</button><button class="b ghost compact" onclick="sortByCat()">เรียงตามหมวด</button><button class="b ghost compact" onclick="setStockFilter('low')">ดูรายการต้องเติม</button></div>
+    <button class="b ghost compact format-toggle" type="button" onclick="togglePaintTools('pb-stock')">🎨 จัดรูปแบบรายการ</button>
     <div id="pb-stock" class="paintbar"></div>
-    <div class="field-scroll"><div class="srow shead"><div></div><div>วัตถุดิบ</div><div>คงเหลือ</div><div>ขั้นต่ำ</div><div>หน่วย</div><div>จัดการ</div></div><div id="stlist"></div></div>
+    <div class="sheet-tools"><button class="b ghost compact" onclick="copyTableData('stock')">คัดลอกตาราง</button><button class="b ghost compact" onclick="pasteTableData('stock')">วางจาก Excel</button><button class="b ghost compact" onclick="exportStockXlsx()">ส่งออก Excel</button><button class="b ghost compact" onclick="$('xlsx-import-stock').click()">นำเข้า Excel</button><input id="xlsx-import-stock" type="file" accept=".xlsx,.xls,.csv" hidden onchange="importStockXlsx(this)"></div>
+    <div class="field-scroll"><div class="srow shead"><div>วัตถุดิบ</div><div>คงเหลือ</div><div>ขั้นต่ำ</div><div>หน่วย</div><div>⋯</div></div><div id="stlist"></div></div>
     <p class="hint stock-footnote">แตะช่องคงเหลือเพื่อบันทึกยอดที่ตรวจนับได้จริง ระบบจะเทียบกับยอดขั้นต่ำและแสดงรายการที่ต้องเติม</p>
   </div>
   <div class="card stock-move-card">
@@ -362,7 +440,9 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
   <div class="card">
     <h3>🟠 สรุปยอดสั่งซื้อ</h3>
     <p class="hint" style="text-align:left;margin:0 0 12px">กรอกจำนวนที่ต้องการสั่งเพิ่มได้ทันที · เมื่อมีตัวเลขมากกว่า 0 แถวนั้นจะมีแถบสีส้มด้านซ้าย (ปรับ/ปิดได้ที่ตั้งค่า) · กด “เช็กแล้ว” เพื่อจำว่าตรวจรายการนี้แล้ว</p>
+    <button class="b ghost compact format-toggle" type="button" onclick="togglePaintTools('pb-quick')">🎨 จัดรูปแบบรายการ</button>
     <div id="pb-quick" class="paintbar"></div>
+    <div class="sheet-tools"><button class="b ghost compact" onclick="copyTableData('quick')">คัดลอกตาราง</button><button class="b ghost compact" onclick="pasteTableData('quick')">วางจาก Excel</button></div>
     <div class="settings-tools" style="margin-bottom:10px">
       <button class="b ghost" data-qf="all" onclick="setQuickFilter('all')">ทั้งหมด</button>
       <button class="b ghost" data-qf="pending" onclick="setQuickFilter('pending')">ยังไม่เช็ก</button>
@@ -377,8 +457,8 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
   </div>
 </div>
 <div id="pg-settings" style="display:none">
-  <div class="card">
-    <h3>🎨 ตั้งค่าสีช่องข้อมูล</h3>
+  <details class="card settings-fold">
+    <summary>🎨 ตั้งค่าสีช่องข้อมูล</summary>
     <p class="hint" style="text-align:left;margin:0 0 12px">เลือกประเภทช่อง แล้วปรับเฉดสีได้ด้วยตัวเลือกสีของมือถือ พร้อมปรับความอิ่มตัวและความอ่อน–เข้ม สีจะบันทึกอัตโนมัติและใช้กับช่องประเภทนั้นทั้งแอป</p>
     <label for="color-target">ประเภทช่องที่ต้องการปรับ</label>
     <select id="color-target" onchange="loadColorTarget()">
@@ -395,9 +475,9 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
     <div id="color-preview" style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:700">ตัวอย่างช่องข้อมูล · 250 g</div>
     <button class="b save" style="width:100%;margin-top:10px" onclick="applyColorTarget()">ใช้สีนี้กับช่องประเภทที่เลือก</button>
     <button class="b ghost" style="width:100%;margin-top:8px" onclick="resetColors()">คืนค่าสีทั้งหมด</button>
-  </div>
-  <div class="card">
-    <h3>🟠 ไฮไลต์แถวหน้าสรุปยอดสั่งซื้อ</h3>
+  </details>
+  <details class="card settings-fold">
+    <summary>🟠 ไฮไลต์แถวหน้าสรุปยอดสั่งซื้อ</summary>
     <p class="hint" style="text-align:left;margin:0 0 12px">เลือกว่าเมื่อกรอกจำนวนสั่งเพิ่มแล้วจะให้แถวแสดงอย่างไร และเลือกสีได้เอง ตัวอักษรจะไม่ถูกบังไม่ว่าโหมดสว่างหรือมืด</p>
     <div class="settings-grid">
       <label for="hl-mode">รูปแบบ</label>
@@ -406,22 +486,64 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
     </div>
     <div class="quick-row ordered" style="margin-top:12px;min-width:0;grid-template-columns:1fr 90px"><div class="qn">ตัวอย่างแถวที่กรอกจำนวนแล้ว</div><input value="2" readonly style="text-align:center"></div>
     <button class="b ghost" style="width:100%;margin-top:10px" onclick="resetRowHl()">คืนค่าไฮไลต์เริ่มต้น</button>
-  </div>
-  <div class="card" id="cat-card">
-    <h3>🏷️ หมวดสีรายการวัตถุดิบ</h3>
+  </details>
+  <details class="card settings-fold" id="cat-card">
+    <summary>🏷️ หมวดสีรายการวัตถุดิบ</summary>
     <p class="hint" style="text-align:left;margin:0 0 12px">ตั้งชื่อหมวดและเลือกสีได้เอง แล้วไปหน้าสต๊อกหรือหน้าสรุปยอดสั่งซื้อ เลือกสีหมวดแล้วแตะรายการเพื่อลงสี · เปลี่ยนสีหมวดที่นี่ ทุกรายการในหมวดจะเปลี่ยนตามอัตโนมัติ</p>
     <div id="cat-list"></div>
     <button class="b add" style="width:100%" onclick="addCat()">+ เพิ่มหมวดสี</button>
-  </div>
+  </details>
   <div class="card">
     <h3>↕️ การจัดเรียงรายการ</h3>
     <p class="hint" style="text-align:left;margin:0">หน้าสต๊อกและหน้าสรุปยอดสั่งซื้อ: แตะไอคอน ☰ หน้าแถวค้างไว้แล้วลากขึ้น–ลงเพื่อเรียงใหม่ (หน้าสต๊อกมีปุ่ม ↑ ↓ สำรอง) · มีปุ่ม “เรียงรายการตามหมวดสี” ในหน้าสต๊อก · ลำดับจะถูกบันทึกและซิงค์อัตโนมัติ</p>
+  </div>
+  <div class="card" id="button-label-card">
+    <h3>🔤 ปรับชื่อปุ่มในแอป</h3>
+    <p class="hint" style="text-align:left;margin:0 0 10px">เลือกปุ่มแล้วเปลี่ยนข้อความที่เห็นได้ โดยไม่เปลี่ยนคำสั่งภายในของปุ่ม</p>
+    <label for="button-label-select">เลือกปุ่ม</label><select id="button-label-select" onchange="loadButtonLabel()"><option value="">กำลังอ่านรายการปุ่ม...</option></select>
+    <label for="button-label-input" style="display:block;margin-top:10px">ข้อความใหม่</label><input id="button-label-input" type="text" maxlength="48" placeholder="พิมพ์ข้อความที่ต้องการ">
+    <div class="settings-tools" style="margin-top:10px"><button class="b save" onclick="saveButtonLabel()">บันทึกชื่อปุ่ม</button><button class="b ghost" onclick="resetButtonLabel()">คืนชื่อเดิม</button></div>
   </div>
   <div class="card">
     <h3>🛡️ ข้อมูลและความเป็นส่วนตัว</h3>
     <p class="hint" style="text-align:left;margin:0">ข้อมูลสูตรและสต๊อกเก็บในเครื่องผ่าน localStorage และจะซิงค์ไป Firebase เฉพาะเมื่อเปิดใช้งานการซิงค์ หากใช้ AI OCR โดยใส่ API key ในเว็บ คีย์อาจถูกเข้าถึงได้จากผู้ที่เข้าถึงอุปกรณ์หรือโค้ดหน้าเว็บ ไม่ควรใช้คีย์ที่มีสิทธิ์กว้างหรือแชร์ไฟล์แอปพร้อมคีย์</p>
     <div class="settings-tools" style="margin-top:10px"><button class="b ghost" onclick="exportBackup()">⬇️ สำรองข้อมูล</button><button class="b ghost" onclick="document.getElementById('backup-file').click()">⬆️ นำเข้าข้อมูลสำรอง</button><input id="backup-file" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)"></div>
   </div>
+
+  <details class="card settings-fold excel-workspace" id="excel-workspace">
+    <summary>📊 Excel Template — นำเข้าตารางและรูปแบบจาก Excel</summary>
+    <p class="hint" style="text-align:left;margin:0 0 10px">นำเข้าไฟล์ .xlsx เพื่อเปิดดูและแก้ไขหลายชีต พร้อมคงรูปแบบเซลล์ การผสานเซลล์ ความกว้างคอลัมน์ ความสูงแถว และสูตรที่รองรับ จากนั้นส่งออกกลับเป็น .xlsx ได้</p>
+    <label class="excel-file-label">📂 เลือกไฟล์ Excel (.xlsx / .xls)<input id="excel-file" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" onchange="importExcelWorkbook(this)"></label>
+    <div class="excel-toolbar">
+      <button class="b save compact" onclick="exportExcelWorkbook()">⬇️ ส่งออก Excel</button>
+      <button class="b ghost compact" onclick="addExcelSheet()">＋ เพิ่มชีต</button>
+      <button class="b ghost compact" onclick="addExcelRow()">＋ เพิ่มแถว</button>
+      <button class="b ghost compact" onclick="addExcelColumn()">＋ เพิ่มคอลัมน์</button>
+    </div>
+    <div id="excel-sheet-tabs" class="excel-sheet-tabs"></div>
+    <div class="excel-formula-row">
+      <input id="excel-cell-address" readonly aria-label="ตำแหน่งเซลล์" value="A1">
+      <input id="excel-cell-input" aria-label="ค่าเซลล์หรือสูตร" placeholder="ค่า หรือสูตร เช่น =SUM(B2:B8)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveExcelCell();}">
+      <button class="b save compact" onclick="saveExcelCell()">บันทึกเซลล์</button>
+    </div>
+    <div id="excel-grid-wrap" class="excel-grid-wrap"><div class="empty">ยังไม่ได้เลือกไฟล์ Excel</div></div>
+    <div class="excel-format-tools">
+      <label>สีพื้น <input id="excel-fill" type="color" value="#ffffff" onchange="applyExcelStyle()"></label>
+      <label>สีตัวอักษร <input id="excel-font-color" type="color" value="#222222" onchange="applyExcelStyle()"></label>
+      <label><input id="excel-bold" type="checkbox" onchange="applyExcelStyle()"> หนา</label>
+      <label><input id="excel-italic" type="checkbox" onchange="applyExcelStyle()"> เอียง</label>
+      <label>จัดแนว <select id="excel-align" onchange="applyExcelStyle()"><option value="left">ซ้าย</option><option value="center">กลาง</option><option value="right">ขวา</option></select></label>
+    </div>
+    <div class="excel-merge-row">
+      <input id="excel-merge-range" placeholder="เช่น A1:C1" aria-label="ช่วงเซลล์">
+      <button class="b ghost compact" onclick="mergeExcelRange()">ผสานเซลล์</button>
+      <button class="b ghost compact" onclick="unmergeExcelCell()">ยกเลิกผสาน</button>
+      <button class="b ghost compact" onclick="setExcelColumnWidth()">ความกว้างคอลัมน์</button>
+    </div>
+    <p id="excel-status" class="excel-note">สูตรที่คำนวณได้ในแอป: + − × ÷ ^, อ้างอิงเซลล์, SUM, AVERAGE, MIN, MAX, COUNT, COUNTA และ IF เบื้องต้น สูตร Excel อื่นจะเก็บข้อความสูตรไว้และแสดงค่าที่ไฟล์บันทึกมาด้วย หากมี</p>
+    <p class="excel-note">หมายเหตุ: ชีต Excel นี้เป็นพื้นที่จัดการแม่แบบแยกจากบัญชีสต็อกจริง เพื่อป้องกันการผสานเซลล์หรือสูตรไปเปลี่ยนรายการรับเข้า–เบิกใช้โดยไม่ตั้งใจ หน้าตารางแสดงตัวอย่างสูงสุด 100 แถว × 30 คอลัมน์ต่อชีต แต่การส่งออกยังเก็บข้อมูลทั้งชีต · ไฟล์ที่มี VBA/Macro, PivotTable, Power Query หรือสูตรเฉพาะของ Excel จะไม่ทำงานเหมือน Excel ทุกประการ</p>
+  </details>
+
 </div>
 
 <div id="pg-yield" style="display:none">
@@ -516,45 +638,7 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
 </style>
 
 
-<div class="ov" id="receipt-ov"><div class="ov-in">
-  <div class="ov-top"><h2>📥 สแกนบิลรับสินค้าเข้าสต็อก</h2><button class="x" onclick="closeReceipt()">✕</button></div>
-  <div id="receipt-pick">
-    <div class="pick">
-      <label><span>📄</span>เลือกไฟล์ PDF<input type="file" accept="application/pdf,.pdf" onchange="receiptPick(this)"></label>
-      <label><span>🖼️</span>เลือกรูปจากแกลเลอรี<input type="file" accept="image/*" onchange="receiptPick(this)"></label>
-      <label><span>📸</span>ถ่ายภาพบิล<input type="file" accept="image/*" capture="environment" onchange="receiptPick(this)"></label>
-    </div>
-    <div class="tips"><b>ขั้นตอนรับสินค้า</b><br>1. เลือก PDF หรือภาพบิล<br>2. ระบบอ่านชื่อสินค้า จำนวน และหน่วยจากบิล<br>3. ตรวจแก้จำนวนที่ได้รับจริงและจับคู่กับวัตถุดิบในสต็อก<br>4. กดยืนยันเพื่อเพิ่มยอดและบันทึกประวัติรับเข้า</div>
-    <p class="hint" id="receipt-status" aria-live="polite">รองรับ PDF ที่มีข้อความและภาพบิลที่อ่านได้ชัดเจน ต้องใช้อินเทอร์เน็ตเพื่อโหลดตัวอ่าน PDF/OCR ครั้งแรก</p>
-  </div>
-  <div id="receipt-review" style="display:none">
-    <div class="warn">ตรวจสอบข้อมูลก่อนบันทึก จำนวนจากบิลเป็นเพียงจำนวนตั้งต้น ให้แก้เป็นจำนวนที่ได้รับจริง หากไม่ตรงกับสต็อกต้องกำหนดอัตราแปลงหน่วย</div>
-    <div class="move-form">
-      <label>เลขที่เอกสาร<input id="receipt-no" placeholder="เลขที่บิล / ใบส่งของ"></label>
-      <label>ผู้ขาย<input id="receipt-supplier" placeholder="ชื่อผู้ขาย"></label>
-      <label class="wide">หมายเหตุ<input id="receipt-note" placeholder="เช่น รับของครบ / ขาดบางรายการ"></label>
-    </div>
-    <div id="receipt-rows"></div>
-    <button class="b ghost full" onclick="receiptRows.push({name:'',qty:'',unit:'',stockIndex:'new',factor:''});drawReceiptRows()">+ เพิ่มรายการเอง</button>
-    <div class="btns"><button class="b save" onclick="confirmReceipt()">ยืนยันรับเข้าและปรับสต็อก</button><button class="b ghost" onclick="receiptReset()">เลือกไฟล์ใหม่</button></div>
-  </div>
-</div></div>
-<style>
-#receipt-ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(20,20,20,.55);overflow:auto;padding:12px}
-#receipt-ov.on{display:block}
-#receipt-ov .ov-in{max-width:850px;margin:12px auto;background:var(--card);border-radius:18px;padding:16px;min-height:60vh}
-#receipt-ov .ov-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
-#receipt-ov .ov-top h2{font-size:18px;margin:0}
-.receipt-line{border:1px solid var(--line);border-radius:12px;padding:10px;margin:9px 0;background:var(--field)}
-.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.receipt-grid label{font-size:12px;color:var(--muted);font-weight:700}
-.receipt-grid input,.receipt-grid select{margin-top:4px;width:100%;min-width:0}
-.receipt-grid .wide{grid-column:1/-1}
-.receipt-line-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}
-.receipt-line-head b{font-size:13px}
-.receipt-convert{font-size:11px;color:var(--muted);margin-top:5px}
-@media(min-width:700px){.receipt-grid{grid-template-columns:1.4fr .8fr .7fr 1.2fr}.receipt-grid .wide{grid-column:auto}}
-</style>
+
 
 
 <div class="ov" id="ov"><div class="ov-in">
@@ -653,8 +737,8 @@ function rowHtml(i) {
       <input class="nm" data-color="recipeName"${ic ? ` data-ic="${esc(ic)}"` : ""} type="text" value="${esc(r.name)}" placeholder="ชื่อวัตถุดิบ" oninput="rows[${i}].name=this.value;dirty=true;updateProductionSummary()">
       <input class="o" data-color="recipeOrig" type="number" inputmode="decimal" step="any" id="o${i}" value="${r.orig === '' ? '' : r.orig}" placeholder="g." oninput="onOrig(${i},this.value)">
       <input class="r" data-color="recipeNew" type="number" inputmode="decimal" step="any" id="n${i}" value="${newW(r)}" placeholder="g." oninput="onNew(${i},this.value)">
-      <div class="row-actions"><button title="เลื่อนขึ้น" onclick="moveRow('recipe',${i},-1)">↑</button><button title="เลื่อนลง" onclick="moveRow('recipe',${i},1)">↓</button>${rcfg.mode === "A" ? `<button title="ย้ายกลุ่ม" onclick="toggleGrp(${i})">⇄</button>` : ""}<button class="del" title="ลบแถว" onclick="removeRow(${i})">🗑️</button></div>
-    </div><div class="recipe-issue-line"><label for="issue${i}">น้ำหนักเบิกสต็อกก่อนแต่ง (g)</label><input id="issue${i}" type="number" min="0" step="any" inputmode="decimal" value="${r.issueOrig == null ? "" : esc(r.issueOrig)}" placeholder="เว้นว่าง = ใช้สูตร" onclick="event.stopPropagation()" oninput="onIssueOrig(${i},this.value)"><span>ปรับตามตัวคูณสูตร</span></div></div>`;
+      <div class="row-actions"><details class="recipe-row-menu" onclick="event.stopPropagation()"><summary title="ตัวเลือกแถว">⋯</summary><div class="recipe-row-menu-content"><button type="button" onclick="event.stopPropagation();moveRow('recipe',${i},-1)">เลื่อนขึ้น</button><button type="button" onclick="event.stopPropagation();moveRow('recipe',${i},1)">เลื่อนลง</button>${rcfg.mode === "A" ? `<button type="button" onclick="event.stopPropagation();toggleGrp(${i})">ย้ายกลุ่ม</button>` : ""}<button type="button" class="danger" onclick="event.stopPropagation();removeRow(${i})">ลบวัตถุดิบ</button></div></details></div>
+    </div><details class="recipe-issue-details"><summary>ตัวเลือกการเบิกสต็อก · น้ำหนักก่อนแต่ง</summary><div class="recipe-issue-line"><label for="issue${i}">น้ำหนักเบิกสต็อกก่อนแต่ง (g)</label><input id="issue${i}" type="number" min="0" step="any" inputmode="decimal" value="${r.issueOrig == null ? "" : esc(r.issueOrig)}" placeholder="เว้นว่าง = ใช้น้ำหนักสูตร" onclick="event.stopPropagation()" oninput="onIssueOrig(${i},this.value)"><span>คูณตามสัดส่วนสูตร</span></div></details></div>`;
 }
 function render() {
   if (!(ratio > 0)) ratio = 1;
@@ -877,7 +961,13 @@ function loadRecipe() {
 }
 
 const PROD_LOCK = {busy:false};
-function gramsPerStockUnit(unit){const u=String(unit||'').trim().toLocaleLowerCase();if(['g','gram','grams','กรัม'].includes(u))return 1;if(['kg','กก.','กิโลกรัม','กิโล'].includes(u))return 1000;return null;}
+function gramsPerStockUnit(unit,item){
+  const u=String(unit||'').trim().toLocaleLowerCase();
+  if(['g','gram','grams','กรัม'].includes(u))return 1;
+  if(['kg','กก.','กิโลกรัม','กิโล'].includes(u))return 1000;
+  const custom=Number(item?.gramsPerUnit);
+  return Number.isFinite(custom)&&custom>0?custom:null;
+}
 function recipeProductionPlan(){
   const plan=[],missing=[],unsupported=[];
   rows.forEach((r,ri)=>{
@@ -887,7 +977,7 @@ function recipeProductionPlan(){
     const key=name.replace(/\s+/g,' ').toLocaleLowerCase();
     const ix=stock.findIndex(it=>String(it.name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase()===key);
     if(ix<0){missing.push(name);return;}
-    const factor=gramsPerStockUnit(stock[ix].unit);
+    const factor=gramsPerStockUnit(stock[ix].unit,stock[ix]);
     if(factor==null){unsupported.push(name+' ('+(stock[ix].unit||'ไม่ระบุหน่วย')+')');return;}
     const q=grams/factor;
     const found=plan.find(x=>x.stockIndex===ix);
@@ -1019,7 +1109,7 @@ function confirmReceipt(){
  }
  if(!confirm(`ยืนยันรับสินค้า ${plan.length} รายการจาก ${supplier||'ผู้ขายไม่ระบุ'}${doc?'\nเอกสาร '+doc:''}\n\nระบบจะเพิ่มยอดสต็อกและบันทึกประวัติรับเข้าทันที`))return;
  const now=Date.now(),rid='rcv_'+now.toString(36);
- plan.forEach((x,j)=>{let it;if(x.idx<0){it={id:'stk_'+now.toString(36)+'_'+j,name:x.r.name.trim(),qty:0,par:'',unit:x.r.unit||'หน่วย',orderQty:'',checked:false};stock.push(it);x.idx=stock.length-1;}else it=stock[x.idx];
+ plan.forEach((x,j)=>{let it;if(x.idx<0){it={id:'stk_'+now.toString(36)+'_'+j,name:x.r.name.trim(),qty:0,par:'',unit:x.r.unit||'หน่วย',gramsPerUnit:null,orderQty:'',checked:false};stock.push(it);x.idx=stock.length-1;}else it=stock[x.idx];
   const before=sNum(it.qty),after=before+x.qty;it.qty=Number(after.toFixed(4));
   stockMoves.unshift({id:'mv_'+rid+'_'+j,itemId:it.id||null,item:it.name,type:'receive',qty:Number(x.qty.toFixed(4)),delta:Number(x.qty.toFixed(4)),before,after,unit:it.unit||x.r.unit,note:`รับจากบิล ${doc||'(ไม่มีเลขที่)'}${supplier?' · '+supplier:''}${note?' · '+note:''}`,user:'',at:now,receiptId:rid});
  });
@@ -1383,15 +1473,31 @@ function renderStock() {
   if(stockFilter==="low") visible=visible.filter(x=>isLow(x.it));
   if(stockFilter==="ok") visible=visible.filter(x=>(x.it.name||"").trim()&&!isLow(x.it));
   if(q) visible=visible.filter(x=>(x.it.name||"").toLocaleLowerCase().includes(q));
-  box.innerHTML = visible.length ? visible.map(({it,i}) => { const ic = itemColor(it); return `<div class="srow${isLow(it) ? " low" : ""}" id="sr${i}" data-kind="stock" data-idx="${i}" onclick="rowTap(event,${i})">
-    <button class="grip" title="ลากเพื่อเรียงลำดับ" aria-label="ลากเพื่อเรียงลำดับ" onpointerdown="gripDown(event,'stock',${i})" oncontextmenu="return false">☰</button>
+  box.innerHTML = visible.length ? visible.map(({it,i}) => { const ic = itemColor(it); const custom=Number(it.gramsPerUnit)>0?it.gramsPerUnit:""; const isMetric=['g','gram','grams','กรัม','kg','กก.','กิโลกรัม','กิโล'].includes(String(it.unit||'').trim().toLocaleLowerCase()); return `<div class="stock-row-wrap"><div class="srow${isLow(it) ? " low" : ""}" id="sr${i}" data-kind="stock" data-idx="${i}" onclick="rowTap(event,${i})">
     <input data-color="stockName"${ic ? ` data-ic="${esc(ic)}"` : ""} value="${esc(it.name || "")}" placeholder="ชื่อวัตถุดิบ" oninput="stEdit(${i},'name',this.value)">
-    <button class="stock-balance" type="button" onclick="quickStockCount(${i})" title="แตะเพื่อบันทึกยอดตรวจนับจริง">${it.qty === "" || it.qty == null ? "0" : fmt(sNum(it.qty))}</button>
+    <button class="stock-balance" type="button" onclick="event.stopPropagation();quickStockCount(${i})" title="แตะเพื่อบันทึกยอดตรวจนับจริง">${it.qty === "" || it.qty == null ? "0" : fmt(sNum(it.qty))}</button>
     <input data-color="stockPar" class="p" type="number" inputmode="decimal" step="any" value="${it.par === "" || it.par == null ? "" : it.par}" placeholder="ขั้นต่ำ" oninput="stEdit(${i},'par',this.value)">
     <input data-color="stockUnit" list="units" value="${esc(it.unit || "")}" placeholder="หน่วย" oninput="stEdit(${i},'unit',this.value)">
-    <div class="row-actions"><button title="เลื่อนขึ้น" onclick="moveRow('stock',${i},-1)">↑</button><button title="เลื่อนลง" onclick="moveRow('stock',${i},1)">↓</button><button class="del" title="ลบ" onclick="delStock(${i})">✕</button></div></div>`; }).join("")
+    <details class="stock-item-menu" onclick="event.stopPropagation()"><summary title="ตัวเลือกวัตถุดิบ">⋯</summary><div class="stock-item-menu-content">
+      <div class="stock-conversion"><label for="stock-gpu-${i}">น้ำหนักต่อ 1 หน่วย (กรัม)</label><input id="stock-gpu-${i}" type="number" min="0" step="any" inputmode="decimal" value="${custom}" placeholder="${isMetric?'หน่วยนี้แปลงอัตโนมัติ':'เช่น 1000'}" ${isMetric?'disabled':''} onchange="saveStockGramFactor(${i},this.value)"><small>${isMetric?'กรัม/กิโลกรัมแปลงอัตโนมัติ':'ใช้สำหรับแปลงสูตรจากกรัมเป็นแพ็ก/ขวด/ชิ้น หากไม่กำหนดจะไม่สามารถตัดสต็อกจากสูตรได้'}</small></div>
+      <div class="stock-row-actions"><button type="button" onclick="event.stopPropagation();moveRow('stock',${i},-1)">เลื่อนขึ้น</button><button type="button" onclick="event.stopPropagation();moveRow('stock',${i},1)">เลื่อนลง</button><button type="button" class="danger" onclick="event.stopPropagation();delStock(${i})">ลบวัตถุดิบ</button></div>
+    </div></details></div></div>`; }).join("")
     : '<div class="empty">ไม่พบรายการในตัวกรองนี้</div>';
   renderOrder(); renderQuickStock(); renderMoveOptions(); applyAllColors(); renderPaintBars(); updateProductionSummary();
+}
+
+function saveStockGramFactor(i,value){
+  const it=stock[i];if(!it)return;
+  const u=String(it.unit||'').trim().toLocaleLowerCase();
+  if(['g','gram','grams','กรัม','kg','กก.','กิโลกรัม','กิโล'].includes(u)){
+    it.gramsPerUnit=null;
+  }else{
+    const n=value===''?null:Number(value);
+    if(n!==null&&(!Number.isFinite(n)||n<=0))return alert('น้ำหนักต่อหน่วยต้องมากกว่า 0 กรัม');
+    it.gramsPerUnit=n;
+  }
+  saveStock(true);updateProductionSummary();
+  toast(it.gramsPerUnit?'บันทึกอัตราแปลงหน่วยแล้ว':'ล้างอัตราแปลงหน่วยแล้ว');
 }
 function renderMoveOptions(){
   const el=$("mv-item"); if(!el)return; const old=el.value;
@@ -1433,7 +1539,9 @@ function exportStockLedger(){
 }
 
 function stEdit(i, k, v) {
-  if(k === 'qty') return; stock[i][k] = (k === "par") ? (v === "" ? "" : parseFloat(v)) : v;
+  if(k === 'qty') return;
+  if(k === 'unit' && stock[i].unit !== v) stock[i].gramsPerUnit = null;
+  stock[i][k] = (k === "par") ? (v === "" ? "" : parseFloat(v)) : v;
   const r = $("sr" + i); if (r) r.classList.toggle("low", isLow(stock[i]));
   saveStock(true); renderOrder();
 }
@@ -1543,7 +1651,7 @@ function renderPaintBars(){
   const title = paintCat ? "👆 แตะรายการเพื่อลงสี · กดปุ่มที่เลือกซ้ำเพื่อปิดโหมดลงสี" : (cats.length ? "🎨 เติมสีชื่อรายการ: เลือกหมวดสี แล้วแตะรายการที่ต้องการ" : "ยังไม่มีหมวดสี กด ⚙️ เพื่อเพิ่ม");
   const chips = cats.map(c => `<button class="pchip${paintCat===c.id?" on":""}" style="background:${esc(okHex(c.color)?c.color:"#ddd")};color:${inkOn(c.color)||"#1f2937"}" onclick="setPaint('${c.id}')">${esc(c.name || "(ไม่มีชื่อ)")}</button>`).join("");
   const html = `<div class="pb-title">${title}</div><div class="pb-chips">${chips}<button class="pchip plain${paintCat==="__erase"?" on":""}" onclick="setPaint('__erase')">🧽 ลบสี</button><button class="pchip plain" onclick="showTab('settings');setTimeout(()=>{const c=$('cat-card');if(c)c.scrollIntoView();},60)">⚙️ แก้หมวด</button></div>`;
-  ["pb-stock","pb-quick","pb-recipe"].forEach(id => { const el = $(id); if (el) el.innerHTML = html; });
+  ["pb-stock","pb-quick","pb-recipe"].forEach(id => { const el = $(id); if (el) { const wasOpen=el.classList.contains("open"); el.innerHTML = html; el.classList.toggle("open",wasOpen); } });
 }
 function paintRow(i){
   const it = stock[i]; if (!it) return; const c = itemColor(it);
@@ -1724,8 +1832,8 @@ ywIds.forEach(k=>{const el=$("yw-"+k);if(el)el.addEventListener("input",ywCalcUi
 $("yw-date").value=new Date().toISOString().slice(0,10);
 
 /* ===== สำรอง/กู้คืนข้อมูล ===== */
-function exportBackup(){const data={version:3,exportedAt:new Date().toISOString(),recipes:getSaved(),stock:stock,stockMoves:stockMoves,productions:productionHistory,cats:cats,colors:fieldColors,highlight:rowHl,yieldWaste:ywRecords()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="kitchen-recipe-stock-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("สร้างไฟล์สำรองแล้ว");}
-function importBackup(input){const f=input.files&&input.files[0];input.value="";if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=="object"||(!d.recipes&&!Array.isArray(d.stock)))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("นำเข้าข้อมูลสำรองหรือไม่? รายการที่ไม่มีในไฟล์สำรองจะยังอยู่ ส่วนรายการชื่อซ้ำจะถูกแทนที่ด้วยข้อมูลในไฟล์"))return;if(d.recipes&&typeof d.recipes==="object"){const cur=normLocal(getSaved());Object.keys(d.recipes).forEach(n=>{const v=d.recipes[n];cur[n]=Array.isArray(v)?{rows:v,ratio:1,at:Date.now()}:Object.assign({},v,{at:Date.now()});});localStorage.setItem(KEY,JSON.stringify(cur));Object.keys(d.recipes).forEach(syncPush);}if(Array.isArray(d.stock)){d.stock.forEach(x=>{const it=Object.assign({orderQty:"",checked:false},x),nm=(it.name||"").trim(),ex=nm&&stock.find(y=>(y.name||"").trim()===nm);if(ex)Object.assign(ex,it);else stock.push(it);});saveStock(true);}if(Array.isArray(d.stockMoves)){const ids=new Set(stockMoves.map(x=>x.id));d.stockMoves.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){stockMoves.push(x);ids.add(x.id);}});saveStock(true);}if(Array.isArray(d.cats)){d.cats.forEach(c=>{if(!c||!/^[A-Za-z0-9_-]+$/.test(c.id||"")||!okHex(c.color))return;const e=cats.find(x=>x.id===c.id);if(e){e.name=String(c.name||"");e.color=c.color;}else cats.push({id:c.id,name:String(c.name||""),color:c.color});});saveStock(true);}if(Array.isArray(d.productions)){const ids=new Set(productionHistory.map(x=>x.id));d.productions.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){productionHistory.push(x);ids.add(x.id);}});saveStock(true);}if(d.colors&&typeof d.colors==="object"){fieldColors=Object.assign({},COLOR_DEFAULTS,d.colors);localStorage.setItem(COLOR_KEY,JSON.stringify(fieldColors));}if(d.highlight&&typeof d.highlight==="object"){rowHl=Object.assign({},HL_DEFAULT,d.highlight);try{localStorage.setItem(HL_KEY,JSON.stringify(rowHl));}catch(e){}applyRowHl();loadRowHlUi();}if(Array.isArray(d.yieldWaste)){const cur=ywRecords(),byId=new Map(cur.map(x=>[x.id,x]));d.yieldWaste.forEach(x=>{if(x&&x.id)byId.set(x.id,x);});try{localStorage.setItem(YW_KEY,JSON.stringify(Array.from(byId.values())));}catch(e){}}updateList();renderStock();renderStockLedger();applyAllColors();ywRender();toast("นำเข้าข้อมูลสำรองแล้ว");}catch(e){alert("นำเข้าไม่สำเร็จ: "+e.message);}};reader.readAsText(f);}
+function exportBackup(){const data={version:3,exportedAt:new Date().toISOString(),recipes:getSaved(),stock:stock,stockMoves:stockMoves,productions:productionHistory,cats:cats,colors:fieldColors,highlight:rowHl,yieldWaste:ywRecords(),buttonLabels:buttonLabels,excelTemplate:excelBook};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="kitchen-recipe-stock-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("สร้างไฟล์สำรองแล้ว");}
+function importBackup(input){const f=input.files&&input.files[0];input.value="";if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=="object"||(!d.recipes&&!Array.isArray(d.stock)))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("นำเข้าข้อมูลสำรองหรือไม่? รายการที่ไม่มีในไฟล์สำรองจะยังอยู่ ส่วนรายการชื่อซ้ำจะถูกแทนที่ด้วยข้อมูลในไฟล์"))return;if(d.recipes&&typeof d.recipes==="object"){const cur=normLocal(getSaved());Object.keys(d.recipes).forEach(n=>{const v=d.recipes[n];cur[n]=Array.isArray(v)?{rows:v,ratio:1,at:Date.now()}:Object.assign({},v,{at:Date.now()});});localStorage.setItem(KEY,JSON.stringify(cur));Object.keys(d.recipes).forEach(syncPush);}if(Array.isArray(d.stock)){d.stock.forEach(x=>{const it=Object.assign({orderQty:"",checked:false},x),nm=(it.name||"").trim(),ex=nm&&stock.find(y=>(y.name||"").trim()===nm);if(ex)Object.assign(ex,it);else stock.push(it);});saveStock(true);}if(Array.isArray(d.stockMoves)){const ids=new Set(stockMoves.map(x=>x.id));d.stockMoves.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){stockMoves.push(x);ids.add(x.id);}});saveStock(true);}if(Array.isArray(d.cats)){d.cats.forEach(c=>{if(!c||!/^[A-Za-z0-9_-]+$/.test(c.id||"")||!okHex(c.color))return;const e=cats.find(x=>x.id===c.id);if(e){e.name=String(c.name||"");e.color=c.color;}else cats.push({id:c.id,name:String(c.name||""),color:c.color});});saveStock(true);}if(Array.isArray(d.productions)){const ids=new Set(productionHistory.map(x=>x.id));d.productions.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){productionHistory.push(x);ids.add(x.id);}});saveStock(true);}if(d.colors&&typeof d.colors==="object"){fieldColors=Object.assign({},COLOR_DEFAULTS,d.colors);localStorage.setItem(COLOR_KEY,JSON.stringify(fieldColors));}if(d.buttonLabels&&typeof d.buttonLabels==="object"){buttonLabels=Object.assign({},d.buttonLabels);localStorage.setItem(BUTTON_LABEL_KEY,JSON.stringify(buttonLabels));prepareButtonLabels();}if(d.highlight&&typeof d.highlight==="object"){rowHl=Object.assign({},HL_DEFAULT,d.highlight);try{localStorage.setItem(HL_KEY,JSON.stringify(rowHl));}catch(e){}applyRowHl();loadRowHlUi();}if(d.excelTemplate&&Array.isArray(d.excelTemplate.sheets)){excelBook=d.excelTemplate;excelSheetIndex=0;excelSelected="A1";try{localStorage.setItem(EXCEL_TEMPLATE_KEY,JSON.stringify(excelBook));}catch(e){}}if(Array.isArray(d.yieldWaste)){const cur=ywRecords(),byId=new Map(cur.map(x=>[x.id,x]));d.yieldWaste.forEach(x=>{if(x&&x.id)byId.set(x.id,x);});try{localStorage.setItem(YW_KEY,JSON.stringify(Array.from(byId.values())));}catch(e){}}updateList();renderStock();renderStockLedger();applyAllColors();ywRender();if(excelBook)renderExcelWorkbook();toast("นำเข้าข้อมูลสำรองแล้ว");}catch(e){alert("นำเข้าไม่สำเร็จ: "+e.message);}};reader.readAsText(f);}
 
 renderStock(); renderStockLedger(); renderProductionHistory(); applyAllColors(); updateProductionSummary();
 
@@ -1844,7 +1952,170 @@ function syncDelete(name) {
 }
 
 $("list").addEventListener("input", () => { dirty = true; });
+
+/* ===== Compact color tools, spreadsheet clipboard and editable button labels ===== */
+function togglePaintTools(id){
+  const el=$(id); if(!el)return;
+  el.classList.toggle("open");
+  const b=el.previousElementSibling;
+  if(b&&b.classList.contains("format-toggle")) b.textContent=el.classList.contains("open")?"🎨 ซ่อนเครื่องมือจัดรูปแบบ":"🎨 จัดรูปแบบรายการ";
+}
+function sheetRows(kind){
+  if(kind==="recipe") return rows.map(r=>[r.name||"",r.orig??"",r.issueOrig??""]);
+  if(kind==="stock") return stock.map(x=>[x.name||"",x.qty??"",x.par??"",x.unit||""]);
+  if(kind==="quick") return stock.map(x=>[x.name||"",x.orderQty??"",x.unit||""]);
+  return [];
+}
+function copyTableData(kind){
+  const matrix=sheetRows(kind); if(!matrix.length)return toast("ไม่มีข้อมูลให้คัดลอก");
+  const t=matrix.map(r=>r.join("\t")).join("\n");
+  const done=()=>toast("คัดลอกตารางแล้ว นำไปวางใน Excel ได้");
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done)); else fallbackCopy(t,done);
+}
+async function pasteTableData(kind){
+  if(!navigator.clipboard?.readText)return alert("เบราว์เซอร์นี้ไม่อนุญาตให้อ่านคลิปบอร์ด กรุณาวางข้อมูลลงในช่องตารางโดยตรง");
+  try{const t=await navigator.clipboard.readText();applyPastedMatrix(kind,t);}catch(e){alert("อ่านคลิปบอร์ดไม่ได้ กรุณาอนุญาตการเข้าถึงคลิปบอร์ด หรือใช้การวางโดยตรงในช่องตาราง");}
+}
+function applyPastedMatrix(kind,text,startRow=0,startCol=0){
+  const matrix=String(text||"").trimEnd().split(/\r?\n/).map(x=>x.split("\t"));
+  if(!matrix.length||!matrix[0].length)return;
+  if(kind==="recipe"){
+    matrix.forEach((a,ri)=>{const i=startRow+ri;if(!rows[i])rows.push({name:"",orig:"",grp:"base"});a.forEach((v,ci)=>{const c=startCol+ci;if(c===0)rows[i].name=v;else if(c===1)rows[i].orig=v;else if(c===2)rows[i].issueOrig=v;});});
+    dirty=true;render();toast("วางข้อมูลลงตารางสูตรแล้ว");
+  }else if(kind==="stock"){
+    matrix.forEach((a,ri)=>{const i=startRow+ri;if(!stock[i])stock.push({name:"",qty:"",par:"",unit:"",orderQty:"",checked:false});a.forEach((v,ci)=>{const c=startCol+ci;if(c===0)stock[i].name=v;else if(c===1)stock[i].qty=v;else if(c===2)stock[i].par=v;else if(c===3)stock[i].unit=v;});});
+    saveStock(true);renderStock();toast("วางข้อมูลลงตารางสต็อกแล้ว");
+  }else if(kind==="quick"){
+    matrix.forEach((a,ri)=>{const i=startRow+ri;if(a.length===1&&stock[i]){stock[i].orderQty=a[0];return;}const nm=(a[0]||"").trim();if(!nm)return;let it=stock.find(x=>(x.name||"").trim()===nm);if(!it){it={name:nm,qty:"",par:"",unit:a[2]||"",orderQty:"",checked:false};stock.push(it);}if(a[1]!=null)it.orderQty=a[1];});
+    saveStock(true);renderQuickStock();toast("วางรายการสั่งซื้อแล้ว");
+  }
+}
+function exportStockXlsx(){
+  if(!window.XLSX){exportStockCSV();return;}
+  const data=[["วัตถุดิบ","คงเหลือ","ขั้นต่ำ","หน่วย"],...sheetRows("stock")];
+  const ws=XLSX.utils.aoa_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Stock");
+  XLSX.writeFile(wb,"Ss_Stock_"+new Date().toISOString().slice(0,10)+".xlsx");
+}
+function exportStockCSV(){
+  const data=[["วัตถุดิบ","คงเหลือ","ขั้นต่ำ","หน่วย"],...sheetRows("stock")];
+  const csv="\uFEFF"+data.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=u;a.download="Ss_Stock.csv";a.click();URL.revokeObjectURL(u);
+}
+function importStockXlsx(input){
+  const f=input.files&&input.files[0];input.value="";if(!f)return;
+  const reader=new FileReader();reader.onload=()=>{
+    try{
+      let data;
+      if(window.XLSX){const wb=XLSX.read(reader.result,{type:"array"});data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});}
+      else{const txt=new TextDecoder("utf-8").decode(reader.result);data=txt.split(/\r?\n/).map(x=>x.split(","));}
+      const start=data.length&&String(data[0][0]).includes("วัตถุดิบ")?1:0;let added=0,updated=0;
+      data.slice(start).forEach(a=>{const nm=String(a[0]||"").trim();if(!nm)return;let it=stock.find(x=>(x.name||"").trim()===nm);if(!it){it={name:nm,qty:"",par:"",unit:"",gramsPerUnit:null,orderQty:"",checked:false};stock.push(it);added++;}else updated++;if(a[1]!==undefined&&a[1]!=="")it.qty=a[1];if(a[2]!==undefined&&a[2]!=="")it.par=a[2];if(a[3]!==undefined&&a[3]!=="")it.unit=String(a[3]);});
+      saveStock(true);renderStock();toast("นำเข้าแล้ว เพิ่ม "+added+" รายการ · อัปเดต "+updated+" รายการ");
+    }catch(e){alert("อ่านไฟล์ไม่สำเร็จ: "+(e.message||e));}
+  };reader.readAsArrayBuffer(f);
+}
+const BUTTON_LABEL_KEY="button_labels_v1";
+let buttonLabels={};try{buttonLabels=JSON.parse(localStorage.getItem(BUTTON_LABEL_KEY)||"{}");}catch(e){}
+function prepareButtonLabels(){
+  document.querySelectorAll("button").forEach((b,i)=>{
+    const textNodes=[...b.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE&&n.nodeValue.trim());
+    if(!b.querySelector("[data-label-text]")){
+      if(textNodes.length){const n=textNodes[0],sp=document.createElement("span");sp.dataset.labelText="1";sp.textContent=n.nodeValue.trim();b.replaceChild(sp,n);}
+      else if(!b.children.length&&b.textContent.trim()){const sp=document.createElement("span");sp.dataset.labelText="1";sp.textContent=b.textContent.trim();b.textContent="";b.appendChild(sp);}
+    }
+    const label=b.querySelector(":scope > [data-label-text]");if(!label)return;
+    const original=label.dataset.originalLabel||(label.dataset.originalLabel=label.textContent.trim());
+    const signature=(b.getAttribute("onclick")||b.id||"button")+"|"+original;
+    const key=b.id?"id:"+b.id:"auto:"+encodeURIComponent(signature).slice(0,180);
+    b.dataset.labelKey=key;
+    const desired=buttonLabels[key]!=null?buttonLabels[key]:original;
+    if(label.textContent!==desired)label.textContent=desired;
+  });
+  refreshButtonLabelSelect();
+}
+function refreshButtonLabelSelect(){
+  const sel=$("button-label-select");if(!sel)return;const prev=sel.value,opts=[];
+  document.querySelectorAll("button[data-label-key]").forEach(b=>{const sp=b.querySelector(":scope > [data-label-text]");if(!sp)return;const key=b.dataset.labelKey;if(!opts.some(x=>x.value===key))opts.push({value:key,text:(buttonLabels[key]??sp.dataset.originalLabel)+" · "+(b.title||b.getAttribute("onclick")||"ปุ่ม")});});
+  const html='<option value="">เลือกปุ่มที่ต้องการแก้ชื่อ</option>'+opts.map(x=>`<option value="${esc(x.value)}">${esc(x.text.slice(0,100))}</option>`).join("");
+  if(sel.innerHTML!==html)sel.innerHTML=html;
+  if(opts.some(x=>x.value===prev))sel.value=prev;
+}
+function loadButtonLabel(){const key=$("button-label-select").value,b=document.querySelector(`button[data-label-key="${CSS.escape(key)}"]`),sp=b&&b.querySelector(":scope > [data-label-text]");$("button-label-input").value=key?(buttonLabels[key]??(sp?.dataset.originalLabel||sp?.textContent||"")):"";}
+function saveButtonLabel(){const key=$("button-label-select").value,v=$("button-label-input").value.trim();if(!key)return alert("เลือกปุ่มก่อน");if(!v)return alert("กรุณาพิมพ์ข้อความปุ่ม");buttonLabels[key]=v;localStorage.setItem(BUTTON_LABEL_KEY,JSON.stringify(buttonLabels));prepareButtonLabels();$("button-label-select").value=key;loadButtonLabel();toast("เปลี่ยนข้อความปุ่มแล้ว");}
+function resetButtonLabel(){const key=$("button-label-select").value;if(!key)return;delete buttonLabels[key];localStorage.setItem(BUTTON_LABEL_KEY,JSON.stringify(buttonLabels));prepareButtonLabels();$("button-label-select").value=key;loadButtonLabel();toast("คืนข้อความเดิมแล้ว");}
+document.addEventListener("paste",e=>{
+  const el=e.target;if(!el||!el.closest)return;const text=e.clipboardData?.getData("text/plain")||"";
+  if(!/[\t\r\n]/.test(text))return;
+  const grid=el.closest(".recipe-scroll,.field-scroll");
+  if(!grid)return;
+  const kind=grid.closest("#pg-recipe")?"recipe":grid.closest("#pg-stock")?"stock":grid.closest("#pg-quick")?"quick":null;
+  if(!kind)return;e.preventDefault();
+  let startRow=0,startCol=0;
+  if(kind==="recipe"){const row=el.closest(".nums");if(row){startRow=[...document.querySelectorAll("#list .nums")].indexOf(row);startCol=el.classList.contains("nm")?0:1;}}
+  else if(kind==="stock"){const row=el.closest(".srow");if(row){startRow=Number(row.dataset.idx||0);startCol=el.classList.contains("nm")?0:el.classList.contains("p")?2:3;}}
+  else if(kind==="quick"){const row=el.closest(".quick-row");if(row){startRow=Number(row.dataset.idx||0);startCol=1;}}
+  applyPastedMatrix(kind,text,startRow,startCol);
+});
+
+
+/* ===== Excel workbook import/edit/export with template layout ===== */
+const EXCEL_TEMPLATE_KEY="ss_excel_template_v1";
+let excelBook=null,excelSheetIndex=0,excelSelected="A1";
+try{const savedExcel=localStorage.getItem(EXCEL_TEMPLATE_KEY);if(savedExcel)excelBook=JSON.parse(savedExcel);}catch(e){excelBook=null;}
+function excelColName(n){let x=n+1,out="";while(x){let r=(x-1)%26;out=String.fromCharCode(65+r)+out;x=Math.floor((x-1)/26);}return out;}
+function excelColIndex(s){let n=0;for(const c of String(s).toUpperCase())n=n*26+c.charCodeAt(0)-64;return n-1;}
+function excelDecode(a){const m=String(a).match(/^([A-Z]+)(\d+)$/i);return m?{r:Number(m[2])-1,c:excelColIndex(m[1])}:null;}
+function excelEncode(r,c){return excelColName(c)+(r+1);}
+function excelSheet(){return excelBook?.sheets?.[excelSheetIndex]||null;}
+function excelSave(){try{localStorage.setItem(EXCEL_TEMPLATE_KEY,JSON.stringify(excelBook));return true;}catch(e){excelStatus("บันทึกในเครื่องไม่สำเร็จ: พื้นที่จัดเก็บอาจไม่พอ กรุณาส่งออกไฟล์ Excel เก็บไว้");return false;}}
+function excelStatus(t){const el=$("excel-status");if(el)el.textContent=t;}
+function excelCellValue(sheet,address,stack=new Set()){
+ const cell=sheet?.cells?.[address];if(!cell)return "";if(!cell.f)return cell.v??"";
+ if(stack.has(address))return "#CYCLE!";stack.add(address);
+ try{return excelEvalFormula(String(cell.f).replace(/^=/,""),sheet,stack);}catch(e){return cell.v??"#FORMULA?";}finally{stack.delete(address);}
+}
+function excelEvalFormula(formula,sheet,stack){
+ const tokens=[];const re=/\s*(\$?[A-Z]{1,3}\$?\d+|\d+(?:\.\d+)?|"(?:[^"]|"")*"|<=|>=|<>|[A-Za-z_][A-Za-z0-9_.]*|[()+\-*/^&,=:<>%])/gy;let pos=0;
+ while(pos<formula.length){re.lastIndex=pos;const m=re.exec(formula);if(!m)throw Error("token");tokens.push(m[1]);pos=re.lastIndex;}
+ let i=0;const peek=()=>tokens[i],take=()=>tokens[i++];
+ const truth=v=>!(v===""||v===0||v===false||v==null);
+ const num=v=>{if(Array.isArray(v))return num(v[0]?.[0]??0);if(v===""||v==null)return 0;const n=Number(v);if(!Number.isFinite(n))throw Error("number");return n;};
+ const refValue=t=>{const a=t.replace(/\$/g,"").toUpperCase();return excelCellValue(sheet,a,stack);};
+ function primary(){let t=take();if(t===undefined)throw Error("eof");if(t==="("){let v=compare();if(take()!==")")throw Error("paren");return v;}if(t.startsWith('"'))return t.slice(1,-1).replace(/""/g,'"');if(/^\d/.test(t))return Number(t);if(t==="+")return +primary();if(t==="-")return -num(primary());if(t.toUpperCase()==="TRUE")return true;if(t.toUpperCase()==="FALSE")return false;
+  if(/^\$?[A-Z]{1,3}\$?\d+$/i.test(t)){const a=t.replace(/\$/g,"").toUpperCase();if(peek()===":"){take();const end=take().replace(/\$/g,"").toUpperCase(),p1=excelDecode(a),p2=excelDecode(end);if(!p1||!p2)throw Error("range");const out=[];for(let r=p1.r;r<=p2.r;r++){const row=[];for(let c=p1.c;c<=p2.c;c++)row.push(refValue(excelEncode(r,c)));out.push(row);}return out;}return refValue(a);}
+  if(peek()==="("){take();const args=[];if(peek()!==")"){do{args.push(compare());if(peek()!==",")break;take();}while(true);}if(take()!==")")throw Error("fn");const flat=args.flat(Infinity);switch(t.toUpperCase()){case"SUM":return flat.reduce((a,v)=>a+num(v),0);case"AVERAGE":{const a=flat.filter(v=>v!=="").map(num);return a.length?a.reduce((x,y)=>x+y,0)/a.length:0;}case"MIN":return Math.min(...flat.map(num));case"MAX":return Math.max(...flat.map(num));case"COUNT":return flat.filter(v=>v!==""&&Number.isFinite(Number(v))).length;case"COUNTA":return flat.filter(v=>v!==""&&v!=null).length;case"IF":return truth(args[0])?args[1]??true:args[2]??false;default:throw Error("function");}}
+  throw Error("name");}
+ function power(){let a=primary();if(peek()==="^"){take();a=Math.pow(num(a),num(power()));}return a;}
+ function mul(){let a=power();while(peek()==="*"||peek()==="/"||peek()==="%"){const op=take(),b=num(power());a=op==="*"?num(a)*b:op==="/"?num(a)/b:num(a)%b;}return a;}
+ function add(){let a=mul();while(peek()==="+"||peek()==="-"){const op=take(),b=num(mul());a=op==="+"?num(a)+b:num(a)-b;}return a;}
+ function concat(){let a=add();while(peek()==="&"){take();a=String(a)+String(add());}return a;}
+ function compare(){let a=concat();while(["=","<>","<",">","<=",">="].includes(peek())){const op=take(),b=concat();a=op==="="?a==b:op==="<>"?a!=b:op==="<"?a<b:op===">"?a>b:op==="<="?a<=b:a>=b;}return a;}
+ const result=compare();if(i<tokens.length)throw Error("extra");return result;
+}
+function excelStyleCss(st){if(!st)return "";const a=[];const rgb=x=>{if(!x)return "";let v=x.rgb||x;if(typeof v!=="string")return "";v=v.replace(/^FF/i,"");return /^[0-9A-F]{6}$/i.test(v)?"#"+v:"";};const fill=rgb(st.fill?.fgColor);const fc=rgb(st.font?.color);if(fill)a.push("background:"+fill);if(fc)a.push("color:"+fc);if(st.font?.bold)a.push("font-weight:700");if(st.font?.italic)a.push("font-style:italic");if(st.font?.underline)a.push("text-decoration:underline");if(st.alignment?.horizontal)a.push("text-align:"+st.alignment.horizontal);if(st.alignment?.vertical)a.push("vertical-align:"+st.alignment.vertical);if(st.alignment?.wrapText)a.push("white-space:pre-wrap");if(st.font?.sz)a.push("font-size:"+Math.max(8,Math.min(24,st.font.sz))+"px");return a.join(";");}
+function importExcelWorkbook(input){const f=input.files?.[0];input.value="";if(!f)return;if(!window.XLSX)return alert("โหลดเครื่องมือ Excel ไม่สำเร็จ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วเปิดแอปใหม่");const reader=new FileReader();reader.onload=()=>{try{const wb=XLSX.read(reader.result,{type:"array",cellStyles:true,cellFormula:true,cellNF:true});const sheets=wb.SheetNames.map(name=>{const ws=wb.Sheets[name],cells={};Object.keys(ws).filter(k=>!k.startsWith("!")).forEach(k=>{const c=ws[k];cells[k]={v:c.v??"",f:c.f||"",t:c.t||"",z:c.z||"",s:c.s||null};});return{name,ref:ws["!ref"]||"A1",cells,merges:(ws["!merges"]||[]).map(m=>({s:{r:m.s.r,c:m.s.c},e:{r:m.e.r,c:m.e.c}})),cols:(ws["!cols"]||[]).map(x=>x?{wch:x.wch,wpx:x.wpx}:null),rows:(ws["!rows"]||[]).map(x=>x?{hpt:x.hpt,hpx:x.hpx}:null)};});excelBook={version:1,sourceName:f.name,sheets,activeSheet:0};excelSheetIndex=0;excelSelected="A1";excelSave();renderExcelWorkbook();excelStatus("นำเข้า "+sheets.length+" ชีตจาก "+f.name+" แล้ว · สูตรและรูปแบบที่อ่านได้ถูกเก็บไว้ในแม่แบบ");}catch(e){alert("อ่านไฟล์ Excel ไม่สำเร็จ: "+(e.message||e));}};reader.readAsArrayBuffer(f);}
+function excelRange(sheet){let maxR=0,maxC=0;Object.keys(sheet.cells||{}).forEach(k=>{const p=excelDecode(k);if(p){maxR=Math.max(maxR,p.r);maxC=Math.max(maxC,p.c);}});(sheet.merges||[]).forEach(m=>{maxR=Math.max(maxR,m.e.r);maxC=Math.max(maxC,m.e.c);});const ref=String(sheet.ref||"").split(":").pop(),p=excelDecode(ref);if(p){maxR=Math.max(maxR,p.r);maxC=Math.max(maxC,p.c);}return{rows:Math.min(Math.max(maxR+1,1),100),cols:Math.min(Math.max(maxC+1,1),30)};}
+function excelMergeAt(sheet,r,c){return(sheet.merges||[]).find(m=>m.s.r===r&&m.s.c===c);}
+function excelIsMergedChild(sheet,r,c){return(sheet.merges||[]).some(m=>r>=m.s.r&&r<=m.e.r&&c>=m.s.c&&c<=m.e.c&&(r!==m.s.r||c!==m.s.c));}
+function renderExcelWorkbook(){const tabs=$("excel-sheet-tabs"),wrap=$("excel-grid-wrap");if(!excelBook?.sheets?.length){tabs.innerHTML="";wrap.innerHTML='<div class="empty">ยังไม่ได้เลือกไฟล์ Excel</div>';return;}tabs.innerHTML=excelBook.sheets.map((sh,i)=>`<button class="${i===excelSheetIndex?'active':''}" onclick="selectExcelSheet(${i})">${esc(sh.name)}</button>`).join("");const sh=excelSheet(),dim=excelRange(sh);let html='<table class="excel-grid"><thead><tr><th></th>';for(let c=0;c<dim.cols;c++)html+=`<th style="${sh.cols?.[c]?.wch?`width:${Math.max(48,sh.cols[c].wch*7)}px`:''}">${excelColName(c)}</th>`;html+='</tr></thead><tbody>';for(let r=0;r<dim.rows;r++){html+=`<tr style="${sh.rows?.[r]?.hpt?`height:${sh.rows[r].hpt}px`:''}"><th>${r+1}</th>`;for(let c=0;c<dim.cols;c++){if(excelIsMergedChild(sh,r,c))continue;const addr=excelEncode(r,c),cell=sh.cells?.[addr]||{},merge=excelMergeAt(sh,r,c),rs=merge?merge.e.r-merge.s.r+1:1,cs=merge?merge.e.c-merge.s.c+1:1,val=cell.f?excelCellValue(sh,addr):cell.v??"",style=excelStyleCss(cell.s);html+=`<td data-cell="${addr}" class="${excelSelected===addr?'selected':''} ${cell.f?'formula-cell':''}" rowspan="${rs}" colspan="${cs}" style="${style}" onclick="selectExcelCell('${addr}')" ondblclick="selectExcelCell('${addr}');$('excel-cell-input').focus()">${esc(val)}</td>`;}html+='</tr>'; }html+='</tbody></table>';wrap.innerHTML=html;$("excel-cell-address").value=excelSelected;const cell=sh.cells?.[excelSelected]||{};$("excel-cell-input").value=cell.f?"="+cell.f:(cell.v??"");const st=cell.s||{};$("excel-fill").value="#"+String(st.fill?.fgColor?.rgb||"FFFFFFFF").replace(/^FF/i,"").slice(-6);$("excel-font-color").value="#"+String(st.font?.color?.rgb||"FF222222").replace(/^FF/i,"").slice(-6);$("excel-bold").checked=!!st.font?.bold;$("excel-italic").checked=!!st.font?.italic;$("excel-align").value=st.alignment?.horizontal||"left";}
+function selectExcelSheet(i){if(!excelBook?.sheets?.[i])return;excelSheetIndex=i;excelSelected="A1";renderExcelWorkbook();}
+function selectExcelCell(a){excelSelected=a;renderExcelWorkbook();}
+function saveExcelCell(){const sh=excelSheet();if(!sh)return;const v=$("excel-cell-input").value;sh.cells=sh.cells||{};const c=sh.cells[excelSelected]||{};if(v.startsWith("=")){c.f=v.slice(1);sh.cells[excelSelected]=c;c.v=excelCellValue(sh,excelSelected); }else{c.v=v;c.f="";sh.cells[excelSelected]=c;}c.t=typeof c.v==="number"?"n":"s";sh.cells[excelSelected]=c;excelSave();renderExcelWorkbook();excelStatus("บันทึกเซลล์ "+excelSelected+" แล้ว");}
+function applyExcelStyle(){const sh=excelSheet();if(!sh)return;const c=sh.cells[excelSelected]||(sh.cells[excelSelected]={v:"",f:""}),st=c.s||{};st.fill={...(st.fill||{}),patternType:"solid",fgColor:{rgb:"FF"+$('excel-fill').value.slice(1).toUpperCase()}};st.font={...(st.font||{}),color:{rgb:"FF"+$('excel-font-color').value.slice(1).toUpperCase()},bold:$('excel-bold').checked,italic:$('excel-italic').checked};st.alignment={...(st.alignment||{}),horizontal:$('excel-align').value,vertical:"center"};c.s=st;excelSave();renderExcelWorkbook();}
+function mergeExcelRange(){const sh=excelSheet();if(!sh)return;const m=String($('excel-merge-range').value||'').toUpperCase().split(':');if(m.length!==2)return alert("ระบุช่วง เช่น A1:C1");const a=excelDecode(m[0]),b=excelDecode(m[1]);if(!a||!b||b.r<a.r||b.c<a.c)return alert("ช่วงเซลล์ไม่ถูกต้อง");sh.merges=sh.merges||[];sh.merges=sh.merges.filter(x=>b.r<x.s.r||a.r>x.e.r||b.c<x.s.c||a.c>x.e.c);sh.merges.push({s:a,e:b});excelSave();renderExcelWorkbook();}
+function unmergeExcelCell(){const sh=excelSheet();if(!sh)return;const p=excelDecode(excelSelected);sh.merges=(sh.merges||[]).filter(m=>!(p.r>=m.s.r&&p.r<=m.e.r&&p.c>=m.s.c&&p.c<=m.e.c));excelSave();renderExcelWorkbook();}
+function setExcelColumnWidth(){const p=excelDecode(excelSelected),sh=excelSheet();if(!sh)return;const w=Number(prompt("ความกว้างคอลัมน์ (หน่วยตัวอักษร)",String(sh.cols?.[p.c]?.wch||14)));if(!Number.isFinite(w)||w<2||w>80)return;sh.cols=sh.cols||[];sh.cols[p.c]={...(sh.cols[p.c]||{}),wch:w};excelSave();renderExcelWorkbook();}
+function addExcelSheet(){if(!excelBook)excelBook={version:1,sourceName:"Ss_Template.xlsx",sheets:[],activeSheet:0};const name=prompt("ชื่อชีตใหม่","Sheet"+(excelBook.sheets.length+1));if(!name)return;excelBook.sheets.push({name,cells:{},merges:[],cols:[],rows:[],ref:"A1"});excelSheetIndex=excelBook.sheets.length-1;excelSelected="A1";excelSave();renderExcelWorkbook();}
+function addExcelRow(){const sh=excelSheet();if(!sh)return;const d=excelRange(sh),r=d.rows;for(let c=0;c<d.cols;c++){const a=excelEncode(r,c);sh.cells[a]=sh.cells[a]||{v:"",f:""};}sh.ref="A1:"+excelEncode(r,d.cols-1);excelSave();renderExcelWorkbook();}
+function addExcelColumn(){const sh=excelSheet();if(!sh)return;const d=excelRange(sh),c=d.cols;for(let r=0;r<d.rows;r++){const a=excelEncode(r,c);sh.cells[a]=sh.cells[a]||{v:"",f:""};}sh.ref="A1:"+excelEncode(d.rows-1,c);excelSave();renderExcelWorkbook();}
+function exportExcelWorkbook(){if(!excelBook?.sheets?.length)return alert("ยังไม่มีแม่แบบ Excel");if(!window.XLSX)return alert("โหลดเครื่องมือ Excel ไม่สำเร็จ");try{const wb=XLSX.utils.book_new();excelBook.sheets.forEach(sh=>{const ws={};Object.entries(sh.cells||{}).forEach(([a,c])=>{const o={t:c.t||((typeof c.v==="number")?"n":"s"),v:c.v??""};if(c.f)o.f=c.f;if(c.z)o.z=c.z;if(c.s)o.s=c.s;ws[a]=o;});ws["!merges"]=(sh.merges||[]).map(m=>({s:m.s,e:m.e}));ws["!cols"]=(sh.cols||[]).map(x=>x||{});ws["!rows"]=(sh.rows||[]).map(x=>x||{});ws["!ref"]=sh.ref||(()=>{const d=excelRange(sh);return"A1:"+excelEncode(d.rows-1,d.cols-1);})();XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31)||"Sheet");});XLSX.writeFile(wb,"Ss_Excel_Template_"+new Date().toISOString().slice(0,10)+".xlsx",{cellStyles:true});excelStatus("ส่งออกไฟล์ Excel แล้ว · ตรวจสอบรูปแบบและสูตรใน Excel อีกครั้งก่อนใช้งานจริง");}catch(e){alert("ส่งออก Excel ไม่สำเร็จ: "+(e.message||e));}}
+
+prepareButtonLabels();
+const buttonLabelObserver=new MutationObserver(()=>prepareButtonLabels());
+buttonLabelObserver.observe(document.body,{childList:true,subtree:true});
+
 dirty = false; applyAllColors();
+if(excelBook)renderExcelWorkbook();
 showTab("home");
 $("pg-settings").insertBefore($("synccard"), $("pg-settings").firstChild);
 window.addEventListener("online", () => { if (syncCfg.url && syncCfg.team && !es) connectSync(); });
