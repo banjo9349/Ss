@@ -37,6 +37,16 @@ input::placeholder { color: var(--muted); opacity: .7; }
 .heads { font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 2px 6px; text-align: center; }
 .heads .n { text-align: left; } .heads .r { color: var(--accent); }
 .nums { padding: 4px 0; }
+.recipe-row-wrap{border-bottom:1px solid var(--line);padding:3px 0 7px;margin-bottom:3px}
+.recipe-issue-line{display:flex;align-items:center;gap:8px;padding:2px 4px 3px 8px;font-size:10px;color:var(--muted)}
+.recipe-issue-line label{white-space:nowrap}
+.recipe-issue-line input{width:105px;max-width:34%;padding:6px 8px;font-size:12px;text-align:right}
+.production-panel{border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:var(--card)}
+.production-panel h4{margin:0 0 5px;font-size:14px}.production-panel .prod-summary{font-size:12px;color:var(--muted);margin-bottom:9px}
+.production-panel .prod-button{width:auto;min-width:130px;padding:9px 18px;font-size:13px}
+.production-history-item{padding:10px 0;border-bottom:1px solid var(--line)}.production-history-item:last-child{border-bottom:0}
+.production-history-item small{display:block;color:var(--muted);margin-top:3px;font-size:11px}
+
 .nums input { padding: 10px 7px; min-width: 0; }
 .nums .nm { font-size: 14px; }
 .nums .o, .nums .r { text-align: right; font-size: 16px; font-weight: 600; }
@@ -97,9 +107,9 @@ body { padding-bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
 .tabbar button span { display: block; font-size: 22px; }
 .tabbar button.on { background: var(--accent-soft); color: var(--accent); }
 .toast { bottom: calc(90px + env(safe-area-inset-bottom)) !important; }
-.srow { display: grid; grid-template-columns: 1.5fr .8fr .8fr .8fr 78px; gap: 5px; align-items: center; padding: 3px 0; }
+.srow { display: grid; grid-template-columns: 28px 1.5fr .8fr .8fr .7fr 78px; gap: 5px; align-items: center; padding: 3px 0; }
 .srow input { padding: 9px 5px; min-width: 0; font-size: 14px; }
-.srow .q, .srow .p { text-align: right; font-weight: 600; }
+.srow .q, .srow .p { text-align: right; font-weight: 600; }.stock-balance{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:9px;padding:9px 4px;font-weight:700;text-align:right;min-width:0}
 .srow.low .q { background: #fee2e2 !important; border-color: transparent; color: #dc2626 !important; }
 .shead { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: center; }
 .ord { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px dashed var(--line); font-size: 14px; }
@@ -108,6 +118,14 @@ body { padding-bottom: calc(86px + env(safe-area-inset-bottom)) !important; }
 .ord button { border: none; background: var(--green); color: #fff; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; }
 .okbox { text-align: center; color: var(--green); padding: 16px 0; font-size: 14px; font-weight: 700; }
 
+
+/* Stock movements and traceable inventory */
+.move-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.move-form label{font-size:12px;color:var(--muted);font-weight:700}.move-form input,.move-form select{margin-top:5px}.move-form .wide{grid-column:1/-1}.ledger-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.ledger-row small{display:block;color:var(--muted);line-height:1.5}.ledger-delta{font-weight:800;text-align:right;white-space:nowrap}.ledger-delta.plus{color:#16a34a}.ledger-delta.minus{color:#dc2626}.ledger-empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:430px){.move-form{grid-template-columns:1fr 1fr}.move-form label{min-width:0}.move-form .wide{grid-column:1/-1}.ledger-row{font-size:12px}}
+
+/* ===== Stock check dashboard ===== */
+.stock-topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.stock-topline h3{margin:0}.stock-sub{font-size:12px;color:var(--muted);margin:4px 0 0}.stock-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.stock-kpi{border:1px solid var(--line);border-radius:12px;background:var(--field);padding:10px 5px;color:var(--text);display:flex;flex-direction:column;gap:3px}.stock-kpi b{font-size:21px}.stock-kpi span{font-size:11px;color:var(--muted)}.stock-kpi.active{border-color:var(--accent);background:var(--accent-soft)}.stock-tools{display:flex;gap:8px;margin:10px 0}.stock-tools input{flex:1;min-width:0}.stock-actions{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.stock-actions .b{flex:1}.stock-footnote{margin:10px 0 0;text-align:left}.stock-dashboard .field-scroll{margin-top:8px}.stock-dashboard .shead{background:var(--field);border-radius:8px;padding:8px 0}.stock-dashboard .srow{padding:7px 0}.stock-dashboard .srow input{font-size:13px}.stock-dashboard .row-actions button{min-width:25px}.stock-dashboard .srow.low{background:rgba(239,68,68,.045)}
+@media(max-width:430px){.stock-kpi b{font-size:18px}.stock-kpi span{font-size:10px}.stock-tools .b{white-space:nowrap}.stock-actions .b{font-size:11px!important;padding:8px 6px!important}}
 /* ===== Complete edition: customizable fields, row reorder and quick stock ===== */
 .field-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
 .field-scroll .srow { min-width:520px; }
@@ -200,6 +218,27 @@ body.paint-on .srow, body.paint-on .quick-row { cursor:pointer; }
 .rl-it.on { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); }
 .rl-mg { display:flex; align-items:center; gap:4px; } .rl-mg .rl-it { flex:1; } .rl-mg select { width:96px; padding:8px 4px; font-size:12px; }
 body.paint-on .nums input, body.paint-on .nums button { pointer-events:none; } body.paint-on .nums { cursor:pointer !important; }
+
+/* ===== Ss refreshed interface: mobile-first, desktop-ready, image-free ===== */
+:root{--accent:#f97316;--accent2:#fb923c;--accent-soft:#fff1e5;--bg:#fffaf6;--card:#fff;--line:#f0e3d8;--text:#28221e;--muted:#81756c;--shadow:0 3px 14px rgba(84,52,25,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#171411;--card:#211d19;--text:#f6eee7;--muted:#b3a69b;--line:#40362e;--field:#2a241f;--accent-soft:#3b281b}}
+body{max-width:1180px;padding:0 16px calc(96px + env(safe-area-inset-bottom));background:var(--bg)}
+header{margin:0 -16px 18px;padding:calc(18px + env(safe-area-inset-top)) 22px 18px;border-radius:0 0 22px 22px;background:linear-gradient(110deg,#f97316,#fb923c);box-shadow:0 3px 12px rgba(180,83,9,.14)}
+header h1{font-size:20px;font-weight:800}header p{font-size:12px;opacity:.92}.chip{margin-top:8px;padding:4px 10px;font-size:11px}
+.card{padding:16px;border:1px solid rgba(230,210,194,.55);border-radius:16px;box-shadow:var(--shadow);margin-bottom:12px}.card h3{font-size:15px;font-weight:800}
+button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:var(--accent)}.add{background:#16a34a}.ghost{background:var(--field)}
+.tabbar{max-width:1180px;left:50%;transform:translateX(-50%);width:min(100%,1180px);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -3px 14px rgba(40,25,10,.08)}
+.tabbar button{font-size:11px;padding:5px 3px}.tabbar button span{font-size:20px;line-height:1.2}.tabbar button.on{background:var(--accent-soft);color:var(--accent)}
+#pg-home{max-width:920px;margin:0 auto}.home-welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px;background:linear-gradient(115deg,#fff1e5,#fffaf6)}.home-welcome h2{margin:3px 0;font-size:26px;color:#c65b0a}.home-welcome p{margin:0;color:#78675b;font-size:13px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#b45309}.home-status{white-space:nowrap;background:#dcfce7;color:#15803d;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:700}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.home-tile{min-height:122px;border:1px solid var(--line);border-radius:15px;padding:16px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;background:var(--card);color:var(--text);box-shadow:var(--shadow)}.home-tile span{font-size:22px;color:var(--accent);font-weight:800}.home-tile b{font-size:15px}.home-tile small{font-size:11px;color:var(--muted)}.tile-recipe{border-top:3px solid #f97316}.tile-stock{border-top:3px solid #22c55e}.tile-order{border-top:3px solid #3b82f6}.tile-yield{border-top:3px solid #14b8a6}.tile-history{border-top:3px solid #8b5cf6}.tile-settings{border-top:3px solid #64748b}.home-shortcuts{margin-top:12px}.shortcut-row{display:flex;gap:8px;flex-wrap:wrap}.shortcut-row .b{flex:1;min-width:130px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.compact{padding:7px 10px!important;font-size:11px!important}.history-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}.history-item:last-child{border-bottom:0}.history-item b{font-size:13px}.history-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.history-item p{margin:4px 0 0;color:var(--muted);font-size:12px}.history-tag{font-size:10px;background:var(--accent-soft);color:var(--accent);padding:4px 8px;border-radius:20px;white-space:nowrap}
+#pg-recipe,#pg-stock,#pg-quick,#pg-settings,#pg-yield,#pg-history{max-width:920px;margin:0 auto}
+#pg-recipe .card:first-child{margin-bottom:12px}#recipe-name{margin-bottom:10px}.last{display:none!important}#pg-recipe .scan-open,#pg-stock .scan-open{padding:9px 11px;font-size:12px;border:1px solid var(--line);background:var(--field);color:var(--muted);border-radius:10px;margin-bottom:10px}
+#pg-recipe .btns .save.full{grid-column:auto;width:auto;min-width:110px;padding:8px 18px;font-size:12px;justify-self:end}#pg-recipe .btns{align-items:center}#pg-recipe .btns .ghost.full{grid-column:1/-1}
+.recipe-totals{gap:6px}.recipe-total{padding:8px;font-size:11px}.recipe-total b{font-size:15px}
+.field-scroll,.recipe-scroll{max-width:100%}.srow{padding:6px 0;border-bottom:1px solid var(--line)}.shead{padding:5px 0}.quick-row{padding:8px 6px}
+@media(min-width:760px){body{padding-left:22px;padding-right:22px}.card{padding:20px}.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabbar{bottom:10px;border:1px solid var(--line);border-radius:16px;padding:7px 12px}.tabbar button{font-size:12px}.tabbar button span{display:inline-block;margin-right:6px;vertical-align:middle}body{padding-bottom:100px}}
+@media(max-width:520px){body{padding-left:10px;padding-right:10px}.home-welcome{padding:15px}.home-welcome h2{font-size:22px}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-tile{min-height:112px;padding:13px}.home-tile b{font-size:13px}.home-tile small{font-size:10px}.section-head{align-items:flex-start}.recipe-scroll .heads,.recipe-scroll .nums{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) 52px}.nums .row-actions{grid-template-columns:repeat(2,24px)}.nums .row-actions button{width:24px}}
+
 </style>
 </head>
 <body>
@@ -209,6 +248,25 @@ body.paint-on .nums input, body.paint-on .nums button { pointer-events:none; } b
   <p id="hd-sub">พิมพ์เลขช่องเดียว ที่เหลือคำนวณให้ทันที</p>
   <span class="chip" id="syncchip" onclick="openSync()">⚪ ไม่ได้ซิงค์ทีม</span>
 </header>
+<div id="pg-home">
+  <section class="home-welcome card">
+    <div><div class="eyebrow">SMART KITCHEN MANAGER</div><h2>Ss Kitchen</h2><p>จัดการสูตร สต็อก และงานครัวในที่เดียว</p></div>
+    <div class="home-status" id="home-status">● พร้อมใช้งาน</div>
+  </section>
+  <div class="home-grid">
+    <button class="home-tile tile-recipe" onclick="showTab('recipe')"><span>⚖</span><b>ปรับสัดส่วนสูตร</b><small>คำนวณและบันทึกสูตร</small></button>
+    <button class="home-tile tile-stock" onclick="showTab('stock')"><span>▦</span><b>สต็อกวัตถุดิบ</b><small>ยอดคงเหลือและขั้นต่ำ</small></button>
+    <button class="home-tile tile-order" onclick="showTab('quick')"><span>☷</span><b>สรุปยอดสั่งซื้อ</b><small>ตรวจรายการและจำนวนสั่ง</small></button>
+    <button class="home-tile tile-yield" onclick="showTab('yield')"><span>▥</span><b>Yield & Waste</b><small>ควบคุมผลผลิตและของเสีย</small></button>
+    <button class="home-tile tile-history" onclick="showTab('history')"><span>◷</span><b>ประวัติ</b><small>รายการที่บันทึกไว้</small></button>
+    <button class="home-tile tile-settings" onclick="showTab('settings')"><span>⚙</span><b>ตั้งค่า</b><small>ซิงค์และสำรองข้อมูล</small></button>
+  </div>
+  <div class="card home-shortcuts"><h3>ทางลัดที่ใช้บ่อย</h3><div class="shortcut-row"><button class="b ghost" onclick="showTab('recipe');$('recipe-name').focus()">+ สร้างสูตร</button><button class="b ghost" onclick="showTab('stock');addStock()">+ เพิ่มวัตถุดิบ</button><button class="b ghost" onclick="showTab('quick')">เปิดรายการสั่งซื้อ</button></div></div>
+</div>
+<div id="pg-history" style="display:none">
+  <div class="card"><div class="section-head"><div><h3>ประวัติการผลิต</h3><p class="hint" style="text-align:left;margin:2px 0 0">เวลาผลิต รายการที่ตัดสต็อก และปริมาณที่ใช้</p></div></div><div id="production-history-list"></div></div>
+  <div class="card"><div class="section-head"><div><h3>ประวัติการบันทึกสูตร</h3><p class="hint" style="text-align:left;margin:2px 0 0">แสดงเวลาและรายละเอียดการบันทึกจากอุปกรณ์นี้</p></div><button class="b ghost compact" onclick="clearAppHistory()">ล้างประวัติ</button></div><div id="app-history-list"></div></div>
+</div>
 <div id="pg-recipe">
 
 <div class="card">
@@ -245,11 +303,17 @@ body.paint-on .nums input, body.paint-on .nums button { pointer-events:none; } b
     <div class="recipe-total">น้ำหนักสูตรปรับรวม<b id="recipe-total-scaled">0 g</b></div>
   </div>
   <div class="hint" id="tot-sub" style="text-align:left;margin:6px 0 0"></div>
+  <div class="production-panel">
+    <h4>บันทึกการผลิตและตัดสต็อก</h4>
+    <div class="prod-summary" id="production-summary">เมื่อผลิตเสร็จจริง กดบันทึกเพื่อหักวัตถุดิบตามสูตรที่ปรับแล้ว</div>
+    <button class="b save prod-button" id="production-save-btn" onclick="confirmProduction()">✓ บันทึกผลิต</button>
+    <div class="tiny" style="margin-top:7px">ระบบจะใช้เวลาปัจจุบันอัตโนมัติ และป้องกันการตัดสต็อกซ้ำจากรายการผลิตเดิม</div>
+  </div>
   <div class="btns">
     <button class="b add" id="add-base" onclick="addRow()">+ เพิ่มวัตถุดิบ</button>
     <button class="b add" id="add-herb" style="display:none" onclick="addRow('herb')">+ เพิ่มผักสดซอย</button>
     <button class="b ghost" onclick="resetRatio()">↩︎ กลับเป็น ×1</button>
-    <button class="b save full" onclick="saveRecipe()">💾 บันทึกสูตร (รวมปริมาณที่ปรุงล่าสุด)</button>
+    <button class="b save full" onclick="saveRecipe()">✓ บันทึก</button>
     <button class="b ghost full" onclick="clearAll()">🧹 ล้างหน้าจอใหม่</button>
   </div>
   <p class="hint">ชื่อวัตถุดิบใส่ทีหลังได้ · บันทึกซ้ำชื่อเดิมเพื่ออัปเดต<br>ปริมาณช่องขวาที่ปรับล่าสุดจะถูกจำไว้ แก้ไขได้ตลอดเวลา</p>
@@ -258,26 +322,39 @@ body.paint-on .nums input, body.paint-on .nums button { pointer-events:none; } b
 
 </div>
 <div id="pg-stock" style="display:none">
-  <div class="card">
-    <h3>📦 สต๊อกวัตถุดิบ</h3>
-    <button class="scan-open" onclick="openScan('stock')">📷 สแกนรายชื่อวัตถุดิบจากรูป</button>
-    <div id="pb-stock" class="paintbar"></div>
-    <div class="field-scroll"><div class="srow shead"><div></div><div>ชื่อ</div><div>คงเหลือ</div><div>ควรมี</div><div>หน่วย</div><div></div></div>
-    <div id="stlist"></div></div>
-    <div class="btns">
-      <button class="b add" onclick="addStock()">+ เพิ่มรายการ</button>
-      <button class="b ghost" onclick="importFromRecipes()">ดึงชื่อจากสูตร</button>
-      <button class="b ghost full" onclick="sortByCat()">↕️ เรียงรายการตามหมวดสี</button>
+  <div class="card stock-dashboard">
+    <div class="stock-topline"><div><h3>สต็อกวัตถุดิบ</h3><p class="stock-sub">ตรวจนับยอดคงเหลือและติดตามรายการที่ต้องเติม</p></div><button class="b add compact" onclick="addStock()">+ เพิ่ม</button></div>
+    <div class="stock-kpis">
+      <button class="stock-kpi active" data-stfilter="all" onclick="setStockFilter('all')"><b id="stk-total">0</b><span>ทั้งหมด</span></button>
+      <button class="stock-kpi" data-stfilter="low" onclick="setStockFilter('low')"><b id="stk-low">0</b><span>ต่ำกว่าขั้นต่ำ</span></button>
+      <button class="stock-kpi" data-stfilter="ok" onclick="setStockFilter('ok')"><b id="stk-ok">0</b><span>ปกติ</span></button>
     </div>
-    <p class="hint">กรอก "คงเหลือ" ตามที่นับได้จริง และ "ควรมี" คือปริมาณที่ต้องมีในร้าน ถ้าคงเหลือน้อยกว่าควรมี ระบบจะขึ้นรายการสั่งให้</p>
+    <div class="stock-tools"><input id="stock-search" type="search" placeholder="ค้นหาวัตถุดิบ..." oninput="renderStock()"><button class="b ghost compact" onclick="openScan('stock')">สแกนรายการ</button></div>
+    <div class="stock-actions"><button class="b save compact" onclick="openReceipt()">📥 รับเข้าจากบิล</button><button class="b ghost compact" onclick="importFromRecipes()">ดึงจากสูตร</button><button class="b ghost compact" onclick="sortByCat()">เรียงตามหมวด</button><button class="b ghost compact" onclick="setStockFilter('low')">ดูรายการต้องเติม</button></div>
+    <div id="pb-stock" class="paintbar"></div>
+    <div class="field-scroll"><div class="srow shead"><div></div><div>วัตถุดิบ</div><div>คงเหลือ</div><div>ขั้นต่ำ</div><div>หน่วย</div><div>จัดการ</div></div><div id="stlist"></div></div>
+    <p class="hint stock-footnote">แตะช่องคงเหลือเพื่อบันทึกยอดที่ตรวจนับได้จริง ระบบจะเทียบกับยอดขั้นต่ำและแสดงรายการที่ต้องเติม</p>
+  </div>
+  <div class="card stock-move-card">
+    <div class="section-head"><div><h3>บันทึกความเคลื่อนไหว</h3><p class="hint" style="text-align:left;margin:2px 0 0">รับเข้า · เบิกใช้ · ตรวจนับจริง · ปรับยอด พร้อมเก็บยอดก่อนและหลัง</p></div><button class="b ghost compact" onclick="renderStockLedger()">รีเฟรช</button></div>
+    <div class="move-form">
+      <label>วัตถุดิบ<select id="mv-item"><option value="">เลือกวัตถุดิบ</option></select></label>
+      <label>ประเภทรายการ<select id="mv-type" onchange="updateMoveHint()"><option value="receive">รับเข้า</option><option value="issue">เบิกออก / ใช้ในครัว</option><option value="count">ตรวจนับยอดจริง</option><option value="adjust">ปรับยอดเพิ่ม / ลด</option></select></label>
+      <label>จำนวน <input id="mv-qty" type="number" min="0" step="any" inputmode="decimal" placeholder="ระบุจำนวน"></label>
+      <label>ผู้บันทึก (ถ้ามี) <input id="mv-user" type="text" placeholder="ชื่อผู้ทำรายการ"></label>
+      <label class="wide">หมายเหตุ / เหตุผล <input id="mv-note" type="text" placeholder="เช่น รับของจากซัพพลายเออร์ / เบิกเตรียมขาย"></label>
+    </div>
+    <p class="hint" id="mv-hint" style="text-align:left">รับเข้า: เพิ่มจากยอดคงเหลือปัจจุบัน</p>
+    <button class="b save full" onclick="submitStockMove()">บันทึกรายการสต็อก</button>
   </div>
   <div class="card">
-    <h3>🛒 ต้องสั่งเพิ่ม <span id="ordn"></span></h3>
+    <div class="section-head"><div><h3>ประวัติสต็อก</h3><p class="hint" style="text-align:left;margin:2px 0 0">แสดงยอดก่อนทำรายการและยอดหลังทำรายการ</p></div><button class="b ghost compact" onclick="exportStockLedger()">ส่งออก CSV</button></div>
+    <div id="stock-ledger-list"></div>
+  </div>
+  <div class="card">
+    <div class="section-head"><h3>รายการที่ต้องเติม <span id="ordn"></span></h3><button class="b save compact" onclick="copyOrder()">คัดลอกรายการ</button></div>
     <div id="orderlist"></div>
-    <div class="btns">
-      <button class="b save" onclick="copyOrder()">📋 คัดลอกรายการสั่ง</button>
-      <button class="b ghost" onclick="shareOrder()">📤 แชร์</button>
-    </div>
+    <div class="btns"><button class="b ghost" onclick="shareOrder()">แชร์รายการสั่งซื้อ</button></div>
   </div>
   <datalist id="units"><option value="กก."><option value="กรัม"><option value="ลิตร"><option value="มล."><option value="ชิ้น"><option value="ถุง"><option value="ขวด"><option value="แพ็ค"><option value="กล่อง"><option value="ฟอง"></datalist>
 </div>
@@ -391,12 +468,94 @@ body.paint-on .nums input, body.paint-on .nums button { pointer-events:none; } b
 </div>
 
 <nav class="tabbar">
-  <button id="tab-recipe" class="on" onclick="showTab('recipe')"><span>🍳</span>ปรับสูตร</button>
-  <button id="tab-stock" onclick="showTab('stock')"><span>📦</span>สต๊อก</button>
-  <button id="tab-quick" onclick="showTab('quick')"><span>🟠</span>สรุปยอดสั่งซื้อ</button>
-  <button id="tab-settings" onclick="showTab('settings')"><span>🎨</span>ตั้งค่า</button>
-  <button id="tab-yield" onclick="showTab('yield')"><span>⚖️</span>Yield</button>
+  <button id="tab-home" class="on" onclick="showTab('home')"><span>⌂</span>หน้าหลัก</button>
+  <button id="tab-recipe" onclick="showTab('recipe')"><span>⚖</span>ปรับสูตร</button>
+  <button id="tab-stock" onclick="showTab('stock')"><span>▦</span>สต็อก</button>
+  <button id="tab-quick" onclick="showTab('quick')"><span>☷</span>สั่งซื้อ</button>
+  <button id="tab-more" onclick="showTab('settings')"><span>•••</span>เพิ่มเติม</button>
 </nav>
+
+<div class="ov" id="receipt-ov"><div class="ov-in">
+  <div class="ov-top"><h2>📥 สแกนบิลรับสินค้าเข้าสต็อก</h2><button class="x" onclick="closeReceipt()">✕</button></div>
+  <div id="receipt-pick">
+    <div class="pick">
+      <label><span>📄</span>เลือกไฟล์ PDF<input type="file" accept="application/pdf,.pdf" onchange="receiptPick(this)"></label>
+      <label><span>🖼️</span>เลือกรูปจากแกลเลอรี<input type="file" accept="image/*" onchange="receiptPick(this)"></label>
+      <label><span>📸</span>ถ่ายภาพบิล<input type="file" accept="image/*" capture="environment" onchange="receiptPick(this)"></label>
+    </div>
+    <div class="tips"><b>ขั้นตอนรับสินค้า</b><br>1. เลือก PDF หรือภาพบิล<br>2. ระบบอ่านชื่อสินค้า จำนวน และหน่วยจากบิล<br>3. ตรวจแก้จำนวนที่ได้รับจริงและจับคู่กับวัตถุดิบในสต็อก<br>4. กดยืนยันเพื่อเพิ่มยอดและบันทึกประวัติรับเข้า</div>
+    <p class="hint" id="receipt-status" aria-live="polite">รองรับ PDF ที่มีข้อความและภาพบิลที่อ่านได้ชัดเจน ต้องใช้อินเทอร์เน็ตเพื่อโหลดตัวอ่าน PDF/OCR ครั้งแรก</p>
+  </div>
+  <div id="receipt-review" style="display:none">
+    <div class="warn">ตรวจสอบข้อมูลก่อนบันทึก จำนวนจากบิลเป็นเพียงจำนวนตั้งต้น ให้แก้เป็นจำนวนที่ได้รับจริง หากไม่ตรงกับสต็อกต้องกำหนดอัตราแปลงหน่วย</div>
+    <div class="move-form">
+      <label>เลขที่เอกสาร<input id="receipt-no" placeholder="เลขที่บิล / ใบส่งของ"></label>
+      <label>ผู้ขาย<input id="receipt-supplier" placeholder="ชื่อผู้ขาย"></label>
+      <label class="wide">หมายเหตุ<input id="receipt-note" placeholder="เช่น รับของครบ / ขาดบางรายการ"></label>
+    </div>
+    <div id="receipt-rows"></div>
+    <button class="b ghost full" onclick="receiptRows.push({name:'',qty:'',unit:'',stockIndex:'new',factor:''});drawReceiptRows()">+ เพิ่มรายการเอง</button>
+    <div class="btns"><button class="b save" onclick="confirmReceipt()">ยืนยันรับเข้าและปรับสต็อก</button><button class="b ghost" onclick="receiptReset()">เลือกไฟล์ใหม่</button></div>
+  </div>
+</div></div>
+<style>
+#receipt-ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(20,20,20,.55);overflow:auto;padding:12px}
+#receipt-ov.on{display:block}
+#receipt-ov .ov-in{max-width:850px;margin:12px auto;background:var(--card);border-radius:18px;padding:16px;min-height:60vh}
+#receipt-ov .ov-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+#receipt-ov .ov-top h2{font-size:18px;margin:0}
+.receipt-line{border:1px solid var(--line);border-radius:12px;padding:10px;margin:9px 0;background:var(--field)}
+.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.receipt-grid label{font-size:12px;color:var(--muted);font-weight:700}
+.receipt-grid input,.receipt-grid select{margin-top:4px;width:100%;min-width:0}
+.receipt-grid .wide{grid-column:1/-1}
+.receipt-line-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}
+.receipt-line-head b{font-size:13px}
+.receipt-convert{font-size:11px;color:var(--muted);margin-top:5px}
+@media(min-width:700px){.receipt-grid{grid-template-columns:1.4fr .8fr .7fr 1.2fr}.receipt-grid .wide{grid-column:auto}}
+</style>
+
+
+<div class="ov" id="receipt-ov"><div class="ov-in">
+  <div class="ov-top"><h2>📥 สแกนบิลรับสินค้าเข้าสต็อก</h2><button class="x" onclick="closeReceipt()">✕</button></div>
+  <div id="receipt-pick">
+    <div class="pick">
+      <label><span>📄</span>เลือกไฟล์ PDF<input type="file" accept="application/pdf,.pdf" onchange="receiptPick(this)"></label>
+      <label><span>🖼️</span>เลือกรูปจากแกลเลอรี<input type="file" accept="image/*" onchange="receiptPick(this)"></label>
+      <label><span>📸</span>ถ่ายภาพบิล<input type="file" accept="image/*" capture="environment" onchange="receiptPick(this)"></label>
+    </div>
+    <div class="tips"><b>ขั้นตอนรับสินค้า</b><br>1. เลือก PDF หรือภาพบิล<br>2. ระบบอ่านชื่อสินค้า จำนวน และหน่วยจากบิล<br>3. ตรวจแก้จำนวนที่ได้รับจริงและจับคู่กับวัตถุดิบในสต็อก<br>4. กดยืนยันเพื่อเพิ่มยอดและบันทึกประวัติรับเข้า</div>
+    <p class="hint" id="receipt-status" aria-live="polite">รองรับ PDF ที่มีข้อความและภาพบิลที่อ่านได้ชัดเจน ต้องใช้อินเทอร์เน็ตเพื่อโหลดตัวอ่าน PDF/OCR ครั้งแรก</p>
+  </div>
+  <div id="receipt-review" style="display:none">
+    <div class="warn">ตรวจสอบข้อมูลก่อนบันทึก จำนวนจากบิลเป็นเพียงจำนวนตั้งต้น ให้แก้เป็นจำนวนที่ได้รับจริง หากไม่ตรงกับสต็อกต้องกำหนดอัตราแปลงหน่วย</div>
+    <div class="move-form">
+      <label>เลขที่เอกสาร<input id="receipt-no" placeholder="เลขที่บิล / ใบส่งของ"></label>
+      <label>ผู้ขาย<input id="receipt-supplier" placeholder="ชื่อผู้ขาย"></label>
+      <label class="wide">หมายเหตุ<input id="receipt-note" placeholder="เช่น รับของครบ / ขาดบางรายการ"></label>
+    </div>
+    <div id="receipt-rows"></div>
+    <button class="b ghost full" onclick="receiptRows.push({name:'',qty:'',unit:'',stockIndex:'new',factor:''});drawReceiptRows()">+ เพิ่มรายการเอง</button>
+    <div class="btns"><button class="b save" onclick="confirmReceipt()">ยืนยันรับเข้าและปรับสต็อก</button><button class="b ghost" onclick="receiptReset()">เลือกไฟล์ใหม่</button></div>
+  </div>
+</div></div>
+<style>
+#receipt-ov{display:none;position:fixed;inset:0;z-index:40;background:rgba(20,20,20,.55);overflow:auto;padding:12px}
+#receipt-ov.on{display:block}
+#receipt-ov .ov-in{max-width:850px;margin:12px auto;background:var(--card);border-radius:18px;padding:16px;min-height:60vh}
+#receipt-ov .ov-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+#receipt-ov .ov-top h2{font-size:18px;margin:0}
+.receipt-line{border:1px solid var(--line);border-radius:12px;padding:10px;margin:9px 0;background:var(--field)}
+.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.receipt-grid label{font-size:12px;color:var(--muted);font-weight:700}
+.receipt-grid input,.receipt-grid select{margin-top:4px;width:100%;min-width:0}
+.receipt-grid .wide{grid-column:1/-1}
+.receipt-line-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}
+.receipt-line-head b{font-size:13px}
+.receipt-convert{font-size:11px;color:var(--muted);margin-top:5px}
+@media(min-width:700px){.receipt-grid{grid-template-columns:1.4fr .8fr .7fr 1.2fr}.receipt-grid .wide{grid-column:auto}}
+</style>
+
 
 <div class="ov" id="ov"><div class="ov-in">
   <div class="ov-top"><h2 id="scan-title">📷 สแกนสูตรจากรูป</h2><button class="x" onclick="closeScan()">✕</button></div>
@@ -490,12 +649,12 @@ const rowIc = r => { try { return itemColor(r) || ""; } catch (e) { return ""; }
 function recipeTap(i) { if (!paintCat || !rows[i]) return; if (paintCat === "__erase") delete rows[i].cat; else rows[i].cat = paintCat; dirty = true; render(); }
 function rowHtml(i) {
   const r = rows[i], ic = rowIc(r);
-  return `<div class="nums" onclick="recipeTap(${i})" ${DRAG} data-kind="recipe" data-index="${i}" ondragstart="dragStart(event,'recipe',${i})" ondragover="dragOver(event)" ondrop="dropRow(event,'recipe',${i})" ondragend="dragEnd(event)">
-      <input class="nm" data-color="recipeName"${ic ? ` data-ic="${esc(ic)}"` : ""} type="text" value="${esc(r.name)}" placeholder="ชื่อวัตถุดิบ" oninput="rows[${i}].name=this.value;dirty=true">
+  return `<div class="recipe-row-wrap"><div class="nums" onclick="recipeTap(${i})" ${DRAG} data-kind="recipe" data-index="${i}" ondragstart="dragStart(event,'recipe',${i})" ondragover="dragOver(event)" ondrop="dropRow(event,'recipe',${i})" ondragend="dragEnd(event)">
+      <input class="nm" data-color="recipeName"${ic ? ` data-ic="${esc(ic)}"` : ""} type="text" value="${esc(r.name)}" placeholder="ชื่อวัตถุดิบ" oninput="rows[${i}].name=this.value;dirty=true;updateProductionSummary()">
       <input class="o" data-color="recipeOrig" type="number" inputmode="decimal" step="any" id="o${i}" value="${r.orig === '' ? '' : r.orig}" placeholder="g." oninput="onOrig(${i},this.value)">
       <input class="r" data-color="recipeNew" type="number" inputmode="decimal" step="any" id="n${i}" value="${newW(r)}" placeholder="g." oninput="onNew(${i},this.value)">
       <div class="row-actions"><button title="เลื่อนขึ้น" onclick="moveRow('recipe',${i},-1)">↑</button><button title="เลื่อนลง" onclick="moveRow('recipe',${i},1)">↓</button>${rcfg.mode === "A" ? `<button title="ย้ายกลุ่ม" onclick="toggleGrp(${i})">⇄</button>` : ""}<button class="del" title="ลบแถว" onclick="removeRow(${i})">🗑️</button></div>
-    </div>`;
+    </div><div class="recipe-issue-line"><label for="issue${i}">น้ำหนักเบิกสต็อกก่อนแต่ง (g)</label><input id="issue${i}" type="number" min="0" step="any" inputmode="decimal" value="${r.issueOrig == null ? "" : esc(r.issueOrig)}" placeholder="เว้นว่าง = ใช้สูตร" onclick="event.stopPropagation()" oninput="onIssueOrig(${i},this.value)"><span>ปรับตามตัวคูณสูตร</span></div></div>`;
 }
 function render() {
   if (!(ratio > 0)) ratio = 1;
@@ -506,7 +665,7 @@ function render() {
     box.innerHTML = g("🥣 กลุ่มซอสเบส (Base Sauce)", false) + g("🌿 กลุ่มผักสดซอย (Fresh Herbs)", true);
   } else if (!rows.length) box.innerHTML = '<div class="empty">ยังไม่มีวัตถุดิบ กด "+ เพิ่มวัตถุดิบ" ได้เลย</div>';
   else box.innerHTML = rows.map((_, i) => rowHtml(i)).join("");
-  cfgUi(); showRatio();
+  cfgUi(); showRatio(); try { updateProductionSummary(); } catch (e) {}
   try { applyAllColors(); } catch (e) {}
 }
 function cfgUi() {
@@ -545,12 +704,14 @@ function showRatio() {
   }
   const sub = document.getElementById("tot-sub");
   if (sub) sub.textContent = rcfg.mode === "A" ? `ปรับแล้ว: ซอสเบส ${fmt(sumOrig(false) * ratio)} g · ผักสดซอย ${fmt(sumOrig(true) * herbRatio())} g` : "";
+  try { updateProductionSummary(); } catch (e) {}
 }
 function refreshRight(skip) {
   rows.forEach((r, i) => { if (i === skip) return; const el = document.getElementById("n" + i); if (el) el.value = newW(r); });
   showRatio();
 }
 function onOrig(i, v) { rows[i].orig = v === "" ? "" : num(v); refreshRight(-1); dirty = true; }
+function onIssueOrig(i,v){if(!rows[i])return;rows[i].issueOrig=v===""?"":Math.max(0,num(v));dirty=true;updateProductionSummary();}
 function onNew(i, v) {
   const r = rows[i], o = num(r.orig), n = parseFloat(v);
   if (!(o > 0) || isNaN(n) || n <= 0) return;
@@ -667,12 +828,18 @@ function fldDel(j) {
 
 function getSaved() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
 
+const APP_HISTORY_KEY = "ss_app_history_v1";
+function getAppHistory(){ try{return JSON.parse(localStorage.getItem(APP_HISTORY_KEY)||"[]");}catch(e){return [];} }
+function addAppHistory(entry){ const h=getAppHistory(); h.unshift({...entry,id:(Date.now()+Math.random()).toString(36),at:Date.now()}); try{localStorage.setItem(APP_HISTORY_KEY,JSON.stringify(h.slice(0,300)));}catch(e){} renderAppHistory(); }
+function renderAppHistory(){ const box=$("app-history-list"); if(!box)return; const h=getAppHistory(); box.innerHTML=h.length?h.map(x=>`<div class="history-item"><div><b>${esc(x.title||"บันทึก")}</b><small>${new Date(x.at).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})}</small><p>${esc(x.detail||"")}</p></div><span class="history-tag">บันทึกแล้ว</span></div>`).join(""):'<div class="empty">ยังไม่มีประวัติการบันทึก</div>'; }
+function clearAppHistory(){ if(!confirm("ล้างประวัติการบันทึกทั้งหมดหรือไม่?"))return; localStorage.removeItem(APP_HISTORY_KEY); renderAppHistory(); toast("ล้างประวัติแล้ว"); }
+
 function saveRecipe() {
   const name = document.getElementById("recipe-name").value.trim();
   if (!name) return alert("กรุณาตั้งชื่อสูตรก่อนบันทึก");
   if (!rows.length) return alert("กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 ช่อง");
   const s = getSaved();
-  s[name] = { rows: rows.map(r => ({ name: r.name, orig: r.orig, grp: r.grp || "base", cat: r.cat || undefined })), ratio: ratio, cfg: { ...rcfg }, folder: document.getElementById("recipe-folder").value, at: Date.now() };
+  s[name] = { rows: rows.map(r => ({ name: r.name, orig: r.orig, issueOrig: r.issueOrig == null || r.issueOrig === "" ? "" : num(r.issueOrig), grp: r.grp || "base", cat: r.cat || undefined })), ratio: ratio, cfg: { ...rcfg }, folder: document.getElementById("recipe-folder").value, at: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { return alert("บันทึกไม่สำเร็จ"); }
   updateList(name);
   dirty = false; syncPush(name);
@@ -699,7 +866,7 @@ function loadRecipe() {
   if (!n || !s[n]) return;
   const d = s[n];
   const list = Array.isArray(d) ? d : d.rows;   // รองรับข้อมูลรูปแบบเก่า
-  rows = list.map(r => ({ name: r.name, orig: r.orig, grp: r.grp === "herb" ? "herb" : "base", cat: r.cat }));
+  rows = list.map(r => ({ name: r.name, orig: r.orig, issueOrig: r.issueOrig == null ? "" : r.issueOrig, grp: r.grp === "herb" ? "herb" : "base", cat: r.cat }));
   document.getElementById("recipe-folder").value = (!Array.isArray(d) && d.folder) || "";
   rcfg = Object.assign({ mode: "C", x: "", y: "", sb: "", st: "" }, (!Array.isArray(d) && d.cfg) || {});
   ratio = (!Array.isArray(d) && d.ratio > 0) ? d.ratio : 1;
@@ -707,6 +874,68 @@ function loadRecipe() {
   document.getElementById("recipe-name").value = n;
   setLast(d.at ? "บันทึกล่าสุด: " + new Date(d.at).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" }) : "");
   render(); renderRecipeList();
+}
+
+const PROD_LOCK = {busy:false};
+function gramsPerStockUnit(unit){const u=String(unit||'').trim().toLocaleLowerCase();if(['g','gram','grams','กรัม'].includes(u))return 1;if(['kg','กก.','กิโลกรัม','กิโล'].includes(u))return 1000;return null;}
+function recipeProductionPlan(){
+  const plan=[],missing=[],unsupported=[];
+  rows.forEach((r,ri)=>{
+    const name=String(r.name||'').trim();if(!name)return;
+    const raw=(r.issueOrig!==''&&r.issueOrig!=null)?num(r.issueOrig):num(r.orig);
+    const grams=raw*rowRatio(r);if(!(grams>0))return;
+    const key=name.replace(/\s+/g,' ').toLocaleLowerCase();
+    const ix=stock.findIndex(it=>String(it.name||'').trim().replace(/\s+/g,' ').toLocaleLowerCase()===key);
+    if(ix<0){missing.push(name);return;}
+    const factor=gramsPerStockUnit(stock[ix].unit);
+    if(factor==null){unsupported.push(name+' ('+(stock[ix].unit||'ไม่ระบุหน่วย')+')');return;}
+    const q=grams/factor;
+    const found=plan.find(x=>x.stockIndex===ix);
+    if(found){found.qty+=q;found.grams+=grams;found.recipeRows.push(ri);}else plan.push({stockIndex:ix,item:stock[ix].name,qty:q,grams,unit:stock[ix].unit||'g',recipeRows:[ri]});
+  });
+  return {plan,missing:[...new Set(missing)],unsupported:[...new Set(unsupported)]};
+}
+function updateProductionSummary(){
+  const el=$('production-summary');if(!el)return;
+  const {plan,missing,unsupported}=recipeProductionPlan();
+  const total=rows.reduce((t,r)=>t+Math.max(0,num(r.orig)*rowRatio(r)),0);
+  let msg='ผลผลิตตามสูตรที่คำนวณ '+fmt(total)+' g · วัตถุดิบที่จะตัด '+plan.length+' รายการ';
+  if(missing.length)msg+=' · ยังไม่มีในสต็อก '+missing.length+' รายการ';
+  if(unsupported.length)msg+=' · หน่วยที่แปลงเป็นกรัมไม่ได้ '+unsupported.length+' รายการ';
+  el.textContent=msg;
+  const btn=$('production-save-btn');if(btn)btn.disabled=PROD_LOCK.busy||!plan.length||missing.length>0||unsupported.length>0;
+}
+function confirmProduction(){
+  if(PROD_LOCK.busy)return;
+  const recipe=String($('recipe-name')?.value||'').trim();if(!recipe)return alert('กรุณาระบุชื่อสูตรก่อนบันทึกการผลิต');
+  const {plan,missing,unsupported}=recipeProductionPlan();
+  if(!plan.length)return alert('ไม่พบวัตถุดิบที่สามารถตัดสต็อกได้ กรุณาตรวจชื่อวัตถุดิบและหน่วยในหน้าสต็อก');
+  if(missing.length||unsupported.length){let msg='ยังไม่สามารถตัดสต็อกครบทุกวัตถุดิบได้\n';if(missing.length)msg+='\nไม่พบในสต็อก: '+missing.join(', ');if(unsupported.length)msg+='\nหน่วยไม่รองรับการแปลงจากกรัม: '+unsupported.join(', ');msg+='\n\nกรุณาเพิ่มวัตถุดิบหรือแก้หน่วยให้เป็นกรัม/กิโลกรัมก่อนผลิต เพื่อป้องกันยอดคลาดเคลื่อน';return alert(msg);}
+  const deficits=plan.filter(x=>sNum(stock[x.stockIndex].qty)-x.qty<0);
+  if(deficits.length&&!confirm('วัตถุดิบบางรายการจะติดลบหลังตัดสต็อก:\n'+deficits.map(x=>x.item+': เหลือ '+fmt(sNum(stock[x.stockIndex].qty)-x.qty)+' '+x.unit).join('\n')+'\n\nยืนยันว่าผลิตเสร็จแล้วและต้องการบันทึกต่อหรือไม่?'))return;
+  const now=Date.now();
+  const fingerprint=JSON.stringify({recipe,ratio:Number(ratio.toFixed(6)),items:plan.map(x=>[x.item.toLocaleLowerCase(),Number(x.qty.toFixed(4)),x.unit]).sort((a,b)=>a[0].localeCompare(b[0]))});
+  const last=productionHistory[0];
+  if(last&&now-(Number(last.at)||0)<120000&&last.fingerprint===fingerprint&&!confirm('พบรายการผลิตสูตรและปริมาณเดียวกันที่เพิ่งบันทึกเมื่อ '+new Date(last.at).toLocaleTimeString('th-TH')+'\n\nหากเป็นการผลิตคนละรอบ ให้ยืนยันเพื่อตัดสต็อกอีกครั้ง'))return;
+  const id='prod_'+now.toString(36)+'_'+Math.random().toString(36).slice(2,9);
+  if(productionHistory.some(x=>x.id===id))return alert('รหัสรายการผลิตซ้ำ กรุณากดอีกครั้ง');
+  const record={id,recipe,ratio,fingerprint,at:now,totalGrams:rows.reduce((t,r)=>t+Math.max(0,num(r.orig)*rowRatio(r)),0),items:[]};
+  for(const x of plan){const it=stock[x.stockIndex],before=sNum(it.qty),after=before-x.qty;record.items.push({itemId:it.id||null,item:it.name,qty:x.qty,grams:x.grams,unit:x.unit,before,after});}
+  PROD_LOCK.busy=true;const btn=$('production-save-btn');if(btn)btn.disabled=true;
+  try{
+    // Keep production record, stock balances and ledger in one persisted stock snapshot.
+    plan.forEach((x,j)=>{const it=stock[x.stockIndex],before=sNum(it.qty),after=before-x.qty;it.qty=Number(after.toFixed(4));stockMoves.unshift({id:'mv_'+id+'_'+j,itemId:it.id||null,item:it.name,type:'production',qty:Number(x.qty.toFixed(4)),delta:Number((-x.qty).toFixed(4)),before,after,unit:x.unit,note:'ผลิตสูตร '+recipe,user:'',at:now,productionId:id});});
+    productionHistory.unshift(record);productionHistory=productionHistory.slice(0,500);stockMoves=stockMoves.slice(0,1500);
+    stockAt=now;localStorage.setItem(STKEY,JSON.stringify({items:stock,cats,moves:stockMoves,productions:productionHistory,at:stockAt}));
+    if(es2)pushStock();renderStock();renderStockLedger();renderProductionHistory();
+    addAppHistory({title:'ผลิตเสร็จ: '+recipe,detail:'ตัดสต็อก '+plan.length+' รายการ · '+fmt(record.totalGrams)+' g'});
+    toast('บันทึกการผลิตและตัดสต็อกแล้ว');
+  }catch(e){alert('บันทึกการผลิตไม่สำเร็จ: '+e.message+'\nกรุณาตรวจสอบพื้นที่จัดเก็บก่อนลองใหม่');}
+  finally{PROD_LOCK.busy=false;updateProductionSummary();}
+}
+function renderProductionHistory(){
+  const box=$('production-history-list');if(!box)return;
+  box.innerHTML=productionHistory.length?productionHistory.slice(0,100).map(p=>`<div class="production-history-item"><b>${esc(p.recipe||'สูตรไม่ระบุ')}</b><small>${new Date(p.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})} · ตัวคูณ ×${fmt(Number(p.ratio)||1)} · ผลผลิตตามสูตร ${fmt(Number(p.totalGrams)||0)} g</small><small>${(p.items||[]).map(x=>esc(x.item)+': −'+fmt(Number(x.qty)||0)+' '+esc(x.unit||'')+' (ก่อน '+fmt(Number(x.before)||0)+' → หลัง '+fmt(Number(x.after)||0)+')').join('<br>')}</small></div>`).join(''):'<div class="empty">ยังไม่มีประวัติการผลิต</div>';
 }
 
 function deleteRecipe() {
@@ -720,6 +949,84 @@ function deleteRecipe() {
 
 updateList();
 addRow();
+
+
+/* ===== ระบบสแกนบิลรับสินค้าและปรับสต็อก ===== */
+let receiptRows=[],receiptFile=null,receiptHistory=[];
+try{receiptHistory=JSON.parse(localStorage.getItem('receipt_history_v1')||'[]');if(!Array.isArray(receiptHistory))receiptHistory=[];}catch(e){receiptHistory=[];}
+function openReceipt(){$('receipt-ov').classList.add('on');receiptReset();}
+function closeReceipt(){$('receipt-ov').classList.remove('on');}
+function receiptReset(){receiptRows=[];receiptFile=null;$('receipt-pick').style.display='block';$('receipt-review').style.display='none';$('receipt-status').textContent='รองรับ PDF ที่มีข้อความและภาพบิลที่อ่านได้ชัดเจน ต้องใช้อินเทอร์เน็ตเพื่อโหลดตัวอ่าน PDF/OCR ครั้งแรก';}
+function receiptNum(v){let n=Number(String(v??'').replace(/,/g,''));return Number.isFinite(n)?n:'';}
+function receiptUnitNorm(u){u=String(u||'').trim().toLowerCase();const m={'กิโลกรัม':'kg','กิโล':'kg','กก.':'kg','กก':'kg','กรัม':'g','g.':'g','มิลลิลิตร':'ml','มล.':'ml','มล':'ml','ชิ้น':'ชิ้น','แพ็ค':'แพ็ค','แพค':'แพ็ค','ขวด':'ขวด','ถุง':'ถุง','กล่อง':'กล่อง','ฟอง':'ฟอง','ชิน':'ชิ้น'};return m[u]||u;}
+function receiptFactor(from,to){const a=receiptUnitNorm(from),b=receiptUnitNorm(to);if(a===b)return 1;if(a==='kg'&&b==='g')return 1000;if(a==='g'&&b==='kg')return .001;if(a==='l'&&b==='ml')return 1000;if(a==='ml'&&b==='l')return .001;return '';}
+async function receiptLoadScript(src,globalName){if(window[globalName])return window[globalName];await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src=src;sc.onload=resolve;sc.onerror=()=>reject(new Error('โหลดตัวอ่านเอกสารไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ต'));document.head.appendChild(sc);});return window[globalName];}
+function receiptLinesFromPdf(items){const groups=new Map();items.forEach(it=>{const y=Math.round(it.transform?.[5]||0);if(!groups.has(y))groups.set(y,[]);groups.get(y).push({x:it.transform?.[4]||0,t:it.str||''});});return [...groups.entries()].sort((a,b)=>b[0]-a[0]).map(([y,a])=>a.sort((x,z)=>x.x-z.x).map(x=>x.t).join(' ').replace(/\s+/g,' ').trim()).filter(Boolean).join('\n');}
+async function receiptReadPdf(file){
+ const lib=await receiptLoadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let text='';
+ for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent();text+='\n'+receiptLinesFromPdf(content.items);}
+ if(text.replace(/\s/g,'').length>60)return text;
+ const page=await pdf.getPage(1),vp=page.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;return await receiptOCRCanvas(cv);
+}
+async function receiptOCRCanvas(canvas){
+ const T=await receiptLoadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js','Tesseract');
+ const res=await T.recognize(canvas,'tha+eng',{logger:m=>{if(m.status&&m.progress!=null)$('receipt-status').textContent='กำลังอ่านบิล: '+m.status+' '+Math.round(m.progress*100)+'%';}});return res.data.text||'';
+}
+async function receiptPick(inp){
+ const f=inp.files?.[0];inp.value='';if(!f)return;receiptFile=f;$('receipt-status').textContent='กำลังอ่านเอกสาร...';
+ try{let text='';if(f.type==='application/pdf'||/\.pdf$/i.test(f.name))text=await receiptReadPdf(f);else{
+ const im=new Image(),url=URL.createObjectURL(f);await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url;});const c=document.createElement('canvas'),scale=Math.min(1,2600/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*scale);c.height=Math.round(im.naturalHeight*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);text=await receiptOCRCanvas(c);}
+ receiptParse(text);$('receipt-status').textContent='อ่านเอกสารเสร็จแล้ว ตรวจสอบรายการก่อนยืนยัน';$('receipt-pick').style.display='none';$('receipt-review').style.display='block';drawReceiptRows();
+ }catch(e){$('receipt-status').textContent='อ่านเอกสารไม่สำเร็จ: '+e.message;alert('อ่านบิลไม่สำเร็จ: '+e.message);}
+}
+function receiptParse(text){
+ const t=String(text||'').replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/\r/g,'');
+ const doc=t.match(/(?:เลขที่|เลขที)\s*[:：]?\s*([A-Z]{1,5}[-\w/]{5,})/i);$('receipt-no').value=doc?doc[1]:'';
+ const sup=t.match(/ผู้ขาย\s*[:：]?\s*([^\n]+)/);$('receipt-supplier').value=sup?sup[1].trim():'';
+ const lines=t.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);receiptRows=[];
+ const units='กิโลกรัม|กก\\.?|kg|กรัม|g|มล\\.?|ml|ลิตร|l|แพ็ค|แพค|ชิ้น|ชิน|แผ่น|ขวด|ถุง|กล่อง|ฟอง';
+ for(const line of lines){
+  if(!/^\d{1,3}\.?\s+\d{3,}\s+/.test(line))continue;
+  const re=new RegExp('^\\s*\\d{1,3}\\.?\\s+\\d{3,}\\s+(.+?)\\s+(\\d+(?:[.,]\\d+)?)\\s*('+units+')\\s+[\\d,]+(?:\\.\\d+)?\\s+(\\d+(?:[.,]\\d+)?)\\s*('+units+')','i'),m=line.match(re);
+  if(m){const qty=receiptNum(m[4]),unit=m[5];receiptRows.push({name:m[1].trim(),qty,unit,stockIndex:receiptFindStock(m[1]),factor:''});}
+ }
+ if(!receiptRows.length){for(const line of lines){const m=line.match(/^\d{1,3}\.?\s+(.+?)\s+(\d+(?:[.,]\d+)?)\s*(กก\.?|kg|กรัม|g|แพ็ค|แพค|ชิ้น|ชิน|แผ่น|ขวด|ถุง|กล่อง|ฟอง)\b/i);if(m)receiptRows.push({name:m[1].replace(/^\d{3,}\s*/,''),qty:receiptNum(m[2]),unit:m[3],stockIndex:receiptFindStock(m[1]),factor:''});}}
+}
+function receiptFindStock(name){const n=String(name||'').toLowerCase().replace(/[\s\W_]/g,'');let i=stock.findIndex(x=>String(x.name||'').toLowerCase().replace(/[\s\W_]/g,'')===n);if(i<0)i=stock.findIndex(x=>n.length>3&&(String(x.name||'').toLowerCase().includes(n)||n.includes(String(x.name||'').toLowerCase().replace(/[\s\W_]/g,''))));return i<0?'new':String(i);}
+function drawReceiptRows(){
+ const box=$('receipt-rows');if(!box)return;
+ box.innerHTML=receiptRows.map((r,i)=>{
+ const opts='<option value="new">＋ เพิ่มเป็นวัตถุดิบใหม่</option>'+stock.map((it,j)=>it.name?`<option value="${j}" ${String(r.stockIndex)===String(j)?'selected':''}>${esc(it.name)} (${esc(it.unit||'หน่วย')})</option>`:'').join('');
+ const target=r.stockIndex==='new'?'new':stock[Number(r.stockIndex)]?.unit||'',auto=receiptFactor(r.unit,target),factor=r.factor!==''?r.factor:auto;
+ return `<div class="receipt-line"><div class="receipt-line-head"><b>รายการ ${i+1}</b><button class="del" onclick="receiptRows.splice(${i},1);drawReceiptRows()">ลบ</button></div><div class="receipt-grid">
+ <label>ชื่อสินค้า<input value="${esc(r.name)}" oninput="receiptRows[${i}].name=this.value"></label>
+ <label>จำนวนรับจริง<input type="number" min="0" step="any" value="${r.qty??''}" oninput="receiptRows[${i}].qty=this.value"></label>
+ <label>หน่วยตามบิล<input value="${esc(r.unit||'')}" oninput="receiptRows[${i}].unit=this.value;receiptRows[${i}].factor='';drawReceiptRows()"></label>
+ <label>จับคู่กับสต็อก<select onchange="receiptRows[${i}].stockIndex=this.value;receiptRows[${i}].factor='';drawReceiptRows()">${opts}</select></label>
+ ${r.stockIndex!=='new'&&target&&receiptUnitNorm(target)!==receiptUnitNorm(r.unit)?`<label class="wide">อัตราแปลง: 1 ${esc(r.unit)} = <input type="number" min="0" step="any" value="${factor}" placeholder="ระบุจำนวน ${esc(target)}" oninput="receiptRows[${i}].factor=this.value"> ${esc(target)}</label>`:''}
+ </div><div class="receipt-convert">${r.stockIndex==='new'?'จะสร้างวัตถุดิบใหม่โดยใช้หน่วย '+esc(r.unit||'ที่ระบุ'):auto!==''?'แปลงอัตโนมัติได้: '+esc(r.unit)+' × '+auto+' = '+esc(target):'ตรวจสอบอัตราแปลงหน่วยก่อนบันทึก'}</div></div>`;
+ }).join('')||'<div class="empty">ไม่พบรายการสินค้า กรุณาเพิ่มรายการด้วยตนเอง</div>';
+}
+function confirmReceipt(){
+ const doc=$('receipt-no').value.trim(),supplier=$('receipt-supplier').value.trim(),note=$('receipt-note').value.trim();
+ if(doc&&receiptHistory.some(x=>x.docNo===doc))return alert('เลขที่เอกสารนี้เคยรับเข้าสต็อกแล้ว เพื่อป้องกันการเพิ่มซ้ำ');
+ const valid=receiptRows.filter(r=>r.name.trim()&&r.qty!==''&&Number(r.qty)>0);if(!valid.length)return alert('ไม่มีรายการจำนวนรับจริงที่ถูกต้อง');
+ const plan=[];
+ for(const r of valid){let idx=r.stockIndex==='new'?-1:Number(r.stockIndex),factor=1;
+  if(idx>=0){if(!stock[idx])return alert('มีรายการจับคู่สต็อกไม่ถูกต้อง');const auto=receiptFactor(r.unit,stock[idx].unit||'');factor=r.factor!==''?Number(r.factor):auto;if(!Number.isFinite(factor)||factor<=0)return alert('กรุณาระบุอัตราแปลงหน่วยให้ถูกต้อง: '+r.name);}
+  plan.push({r,idx,factor,qty:Number(r.qty)*factor});
+ }
+ if(!confirm(`ยืนยันรับสินค้า ${plan.length} รายการจาก ${supplier||'ผู้ขายไม่ระบุ'}${doc?'\nเอกสาร '+doc:''}\n\nระบบจะเพิ่มยอดสต็อกและบันทึกประวัติรับเข้าทันที`))return;
+ const now=Date.now(),rid='rcv_'+now.toString(36);
+ plan.forEach((x,j)=>{let it;if(x.idx<0){it={id:'stk_'+now.toString(36)+'_'+j,name:x.r.name.trim(),qty:0,par:'',unit:x.r.unit||'หน่วย',orderQty:'',checked:false};stock.push(it);x.idx=stock.length-1;}else it=stock[x.idx];
+  const before=sNum(it.qty),after=before+x.qty;it.qty=Number(after.toFixed(4));
+  stockMoves.unshift({id:'mv_'+rid+'_'+j,itemId:it.id||null,item:it.name,type:'receive',qty:Number(x.qty.toFixed(4)),delta:Number(x.qty.toFixed(4)),before,after,unit:it.unit||x.r.unit,note:`รับจากบิล ${doc||'(ไม่มีเลขที่)'}${supplier?' · '+supplier:''}${note?' · '+note:''}`,user:'',at:now,receiptId:rid});
+ });
+ stockMoves=stockMoves.slice(0,1500);receiptHistory.unshift({id:rid,docNo:doc,supplier,at:now,note,lines:plan.map(x=>({name:x.r.name,qty:Number(x.r.qty),unit:x.r.unit,stockQty:x.qty,stockUnit:stock[x.idx].unit}))});receiptHistory=receiptHistory.slice(0,500);
+ try{localStorage.setItem('receipt_history_v1',JSON.stringify(receiptHistory));}catch(e){}
+ saveStock(true);renderStock();renderStockLedger();closeReceipt();toast('รับสินค้าเข้าสต็อกแล้ว '+plan.length+' รายการ');
+}
 
 /* ===== สแกนสูตรจากรูป ===== */
 const MODEL = "claude-sonnet-5-5";
@@ -1016,17 +1323,19 @@ initCropEvents(); loadCfg();
 
 /* ===== แท็บ + สต๊อกสินค้า ===== */
 const STKEY = "stock_v1";
-let stock = [], stockAt = 0, es2 = null, stT = null, cats = null;
+let stock = [], stockAt = 0, es2 = null, stT = null, cats = null, stockMoves = [], productionHistory = [];
 const CAT_DEFAULTS = [{id:"c1",name:"เครื่องปรุงแห้ง",color:"#fcd34d"},{id:"c2",name:"เครื่องปรุงเหลว",color:"#7dd3fc"},{id:"c3",name:"ผัก",color:"#86efac"},{id:"c4",name:"เนื้อสัตว์",color:"#fca5a5"}];
-try { const d = JSON.parse(localStorage.getItem(STKEY) || "{}"); stock = d.items || []; stockAt = d.at || 0; if (Array.isArray(d.cats)) cats = d.cats.filter(c => c && /^[A-Za-z0-9_-]+$/.test(c.id || "")); } catch (e) {}
+try { const d = JSON.parse(localStorage.getItem(STKEY) || "{}"); stock = d.items || []; stockMoves = Array.isArray(d.moves) ? d.moves : []; productionHistory = Array.isArray(d.productions) ? d.productions : []; stockAt = d.at || 0; if (Array.isArray(d.cats)) cats = d.cats.filter(c => c && /^[A-Za-z0-9_-]+$/.test(c.id || "")); } catch (e) {}
 if (!Array.isArray(cats)) cats = JSON.parse(JSON.stringify(CAT_DEFAULTS));
 
 function showTab(t) {
-  ["recipe","stock","quick","settings","yield"].forEach(k => { $("pg-"+k).style.display = t === k ? "block" : "none"; $("tab-"+k).classList.toggle("on", t === k); });
-  const heads = {recipe:["🍳 ปรับสัดส่วนสูตร","พิมพ์น้ำหนักช่องใดก็ได้ ระบบคำนวณทั้งสูตรทันที"],stock:["📦 สต๊อกหลัก","ตรวจยอดคงเหลือ เทียบยอดเป้าหมาย และคำนวณของที่ต้องสั่ง"],quick:["🟠 สรุปยอดสั่งซื้อ","กรอกจำนวนสั่งเพิ่มและทำเครื่องหมายเช็กแล้วในแถวเดียว"],settings:["🎨 ตั้งค่าแอป","ปรับสีช่องข้อมูล จัดเรียง และสำรองข้อมูล"],yield:["⚖️ Yield & Waste Control","บันทึกผลผลิต แยกของเสีย และคำนวณต้นทุนต่อกรัม/portion"]};
-  $("hd-title").textContent = heads[t][0]; $("hd-sub").textContent = heads[t][1];
-  if (t === "quick") renderQuickStock(); if (t === "settings") { loadColorTarget(); loadRowHlUi(); renderCatList(); } if (t === "yield") ywRender();
-  window.scrollTo(0, 0);
+  const pages=["home","recipe","stock","quick","history","settings","yield"];
+  pages.forEach(k=>{ const p=$("pg-"+k); if(p)p.style.display=t===k?"block":"none"; });
+  ["home","recipe","stock","quick","more"].forEach(k=>{const b=$("tab-"+k);if(b)b.classList.toggle("on",(k==="more"? ["settings","yield","history"].includes(t):t===k));});
+  const heads={home:["Ss Smart Kitchen Manager","จัดการงานครัวได้จากหน้าจอเดียว"],recipe:["ปรับสัดส่วนสูตร","พิมพ์น้ำหนักช่องใดก็ได้ ระบบคำนวณทั้งสูตรทันที"],stock:["สต็อกวัตถุดิบ","ตรวจยอดคงเหลือ เทียบยอดเป้าหมาย และคำนวณของที่ต้องสั่ง"],quick:["สรุปยอดสั่งซื้อ","กรอกจำนวนสั่งเพิ่มและทำเครื่องหมายเช็กแล้วในแถวเดียว"],history:["ประวัติ","ตรวจสอบรายการที่บันทึกไว้"],settings:["ตั้งค่าแอป","ปรับสีช่องข้อมูล ซิงค์ และสำรองข้อมูล"],yield:["Yield & Waste Control","บันทึกผลผลิต แยกของเสีย และคำนวณต้นทุนต่อกรัม/portion"]};
+  $("hd-title").textContent=heads[t][0]; $("hd-sub").textContent=heads[t][1];
+  if(t==="stock"){renderStock();renderStockLedger();} if(t==="quick")renderQuickStock(); if(t==="settings"){loadColorTarget();loadRowHlUi();renderCatList();} if(t==="yield")ywRender(); if(t==="history"){renderAppHistory();renderProductionHistory();}
+  window.scrollTo(0,0);
 }
 
 const sNum = v => { const x = parseFloat(v); return isNaN(x) ? 0 : x; };
@@ -1034,12 +1343,12 @@ const isLow = it => sNum(it.par) > 0 && sNum(it.qty) < sNum(it.par);
 
 function saveStock(push) {
   stockAt = Date.now();
-  try { localStorage.setItem(STKEY, JSON.stringify({ items: stock, cats: cats, at: stockAt })); } catch (e) {}
+  try { localStorage.setItem(STKEY, JSON.stringify({ items: stock, cats: cats, moves: stockMoves, productions: productionHistory, at: stockAt })); } catch (e) {}
   if (push) { clearTimeout(stT); stT = setTimeout(pushStock, 600); }
 }
 function pushStock() {
   if (!es2) return;
-  fetch(stBase() + ".json", { method: "PUT", body: JSON.stringify({ items: stock, cats: cats, at: stockAt }) }).catch(() => {});
+  fetch(stBase() + ".json", { method: "PUT", body: JSON.stringify({ items: stock, cats: cats, moves: stockMoves, productions: productionHistory, at: stockAt }) }).catch(() => {});
 }
 const stBase = () => syncCfg.url + "/teams/" + syncCfg.team + "/stock";
 function connectStock() {
@@ -1050,34 +1359,85 @@ function connectStock() {
     if (m.path !== "/") return;
     const d = m.data;
     if (!d) { if (stock.length) pushStock(); return; }
-    if ((d.at || 0) > stockAt) { stock = d.items || []; if (Array.isArray(d.cats)) cats = d.cats.filter(c => c && /^[A-Za-z0-9_-]+$/.test(c.id || "")); stockAt = d.at; try { localStorage.setItem(STKEY, JSON.stringify({ items: stock, cats: cats, at: stockAt })); } catch (x) {} safeRenderStock(); toast("สต๊อกอัปเดตจากเครื่องอื่นแล้ว"); }
+    if ((d.at || 0) > stockAt) { stock = d.items || []; stockMoves = Array.isArray(d.moves) ? d.moves : stockMoves; productionHistory = Array.isArray(d.productions) ? d.productions : productionHistory; if (Array.isArray(d.cats)) cats = d.cats.filter(c => c && /^[A-Za-z0-9_-]+$/.test(c.id || "")); stockAt = d.at; try { localStorage.setItem(STKEY, JSON.stringify({ items: stock, cats: cats, moves: stockMoves, productions: productionHistory, at: stockAt })); } catch (x) {} safeRenderStock(); toast("สต๊อกอัปเดตจากเครื่องอื่นแล้ว"); }
     else if (stockAt > (d.at || 0)) pushStock();
   });
 }
 
 let pendingStockRender = false;
+let stockFilter = "all";
 const isTyping = () => { const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.closest("#quicklist,#stlist,#list")); };
 function safeRenderStock() { if (isTyping()) pendingStockRender = true; else renderStock(); }
 document.addEventListener("focusout", () => { if (pendingStockRender) setTimeout(() => { if (!isTyping()) { pendingStockRender = false; renderStock(); } }, 350); });
 
+function setStockFilter(f) { stockFilter = f; renderStock(); }
 function renderStock() {
   const box = $("stlist");
-  box.innerHTML = stock.length ? stock.map((it, i) => { const ic = itemColor(it); return `<div class="srow${isLow(it) ? " low" : ""}" id="sr${i}" data-kind="stock" data-idx="${i}" onclick="rowTap(event,${i})">
+  const named = stock.map((it,i)=>({it,i})).filter(x=>(x.it.name||"").trim());
+  const lowCount = named.filter(x=>isLow(x.it)).length;
+  const okCount = named.length-lowCount;
+  $("stk-total").textContent = named.length; $("stk-low").textContent = lowCount; $("stk-ok").textContent = okCount;
+  document.querySelectorAll("[data-stfilter]").forEach(b=>b.classList.toggle("active",b.dataset.stfilter===stockFilter));
+  const q = ($("stock-search")?.value||"").trim().toLocaleLowerCase();
+  let visible = stock.map((it,i)=>({it,i}));
+  if(stockFilter==="low") visible=visible.filter(x=>isLow(x.it));
+  if(stockFilter==="ok") visible=visible.filter(x=>(x.it.name||"").trim()&&!isLow(x.it));
+  if(q) visible=visible.filter(x=>(x.it.name||"").toLocaleLowerCase().includes(q));
+  box.innerHTML = visible.length ? visible.map(({it,i}) => { const ic = itemColor(it); return `<div class="srow${isLow(it) ? " low" : ""}" id="sr${i}" data-kind="stock" data-idx="${i}" onclick="rowTap(event,${i})">
     <button class="grip" title="ลากเพื่อเรียงลำดับ" aria-label="ลากเพื่อเรียงลำดับ" onpointerdown="gripDown(event,'stock',${i})" oncontextmenu="return false">☰</button>
     <input data-color="stockName"${ic ? ` data-ic="${esc(ic)}"` : ""} value="${esc(it.name || "")}" placeholder="ชื่อวัตถุดิบ" oninput="stEdit(${i},'name',this.value)">
-    <input data-color="stockQty" class="q" type="number" inputmode="decimal" step="any" value="${it.qty === "" || it.qty == null ? "" : it.qty}" placeholder="0" oninput="stEdit(${i},'qty',this.value)">
-    <input data-color="stockPar" class="p" type="number" inputmode="decimal" step="any" value="${it.par === "" || it.par == null ? "" : it.par}" placeholder="0" oninput="stEdit(${i},'par',this.value)">
+    <button class="stock-balance" type="button" onclick="quickStockCount(${i})" title="แตะเพื่อบันทึกยอดตรวจนับจริง">${it.qty === "" || it.qty == null ? "0" : fmt(sNum(it.qty))}</button>
+    <input data-color="stockPar" class="p" type="number" inputmode="decimal" step="any" value="${it.par === "" || it.par == null ? "" : it.par}" placeholder="ขั้นต่ำ" oninput="stEdit(${i},'par',this.value)">
     <input data-color="stockUnit" list="units" value="${esc(it.unit || "")}" placeholder="หน่วย" oninput="stEdit(${i},'unit',this.value)">
     <div class="row-actions"><button title="เลื่อนขึ้น" onclick="moveRow('stock',${i},-1)">↑</button><button title="เลื่อนลง" onclick="moveRow('stock',${i},1)">↓</button><button class="del" title="ลบ" onclick="delStock(${i})">✕</button></div></div>`; }).join("")
-    : '<div class="empty">ยังไม่มีรายการ กด "+ เพิ่มรายการ" หรือ "ดึงชื่อจากสูตร"</div>';
-  renderOrder(); renderQuickStock(); applyAllColors(); renderPaintBars();
+    : '<div class="empty">ไม่พบรายการในตัวกรองนี้</div>';
+  renderOrder(); renderQuickStock(); renderMoveOptions(); applyAllColors(); renderPaintBars(); updateProductionSummary();
 }
+function renderMoveOptions(){
+  const el=$("mv-item"); if(!el)return; const old=el.value;
+  el.innerHTML='<option value="">เลือกวัตถุดิบ</option>'+stock.map((it,i)=>it.name&&it.name.trim()?`<option value="${i}">${esc(it.name)} · ${fmt(sNum(it.qty))} ${esc(it.unit||"g")}</option>`:'').join('');
+  if(old!=='' && stock[Number(old)])el.value=old;
+}
+function updateMoveHint(){const t=$("mv-type")?.value;const m={receive:'รับเข้า: เพิ่มจากยอดคงเหลือปัจจุบัน',issue:'เบิกออก: หักจากยอดคงเหลือ หากติดลบระบบจะถามยืนยัน',count:'ตรวจนับจริง: ใส่ยอดที่นับได้ ระบบคำนวณส่วนต่างให้อัตโนมัติ',adjust:'ปรับยอด: ใส่จำนวนส่วนต่าง โดยค่าบวกคือเพิ่ม ค่าลบคือลด'};if($("mv-hint"))$("mv-hint").textContent=m[t]||'';const q=$("mv-qty");if(q){q.min=t==='adjust'?'-999999999':'0';q.placeholder=t==='count'?'ยอดที่นับได้':t==='adjust'?'เช่น 250 หรือ -100':'จำนวน';}}
+function addStockMove(i,type,qty,note,user){
+  const it=stock[i]; if(!it)return false;
+  const before=sNum(it.qty); let after=before;
+  if(type==='receive')after=before+qty;
+  else if(type==='issue')after=before-qty;
+  else if(type==='count')after=qty;
+  else if(type==='adjust')after=before+qty;
+  if(after<0 && !confirm(`ยอด ${it.name} จะติดลบ ${fmt(after)} ${it.unit||'หน่วย'} ต้องการบันทึกต่อหรือไม่?`))return false;
+  const delta=after-before; it.qty=Number(after.toFixed(4));
+  stockMoves.unshift({id:'mv_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7),itemId:it.id||null,item:it.name,type,qty:Math.abs(delta),delta,before,after,unit:it.unit||'g',note:note||'',user:user||'',at:Date.now()});
+  stockMoves=stockMoves.slice(0,1500);saveStock(true);renderStock();renderStockLedger();return true;
+}
+function submitStockMove(){
+  const i=Number($("mv-item")?.value),type=$("mv-type")?.value,raw=$("mv-qty")?.value;
+  if(!Number.isInteger(i)||!stock[i])return alert('เลือกวัตถุดิบก่อน');
+  if(raw===''||!Number.isFinite(Number(raw)))return alert('ระบุจำนวนก่อนบันทึก');
+  const q=Number(raw);if(type!=='adjust'&&q<0)return alert('จำนวนต้องไม่ติดลบ');
+  if(type==='adjust'&&q===0)return alert('ระบุส่วนต่างที่ต้องการปรับ');
+  if(type!=='adjust'&&q===0)return alert('จำนวนต้องมากกว่า 0');
+  const ok=addStockMove(i,type,q,$("mv-note").value.trim(),$("mv-user").value.trim());
+  if(ok){$("mv-qty").value='';$("mv-note").value='';toast('บันทึกความเคลื่อนไหวสต็อกแล้ว');}
+}
+function quickStockCount(i){const it=stock[i];if(!it)return;const v=prompt(`ตรวจนับยอดจริง: ${it.name}\nยอดในระบบ ${fmt(sNum(it.qty))} ${it.unit||'g'}\nกรอกยอดที่นับได้จริง` ,String(sNum(it.qty)));if(v===null||v.trim()===''||!Number.isFinite(Number(v))||Number(v)<0)return;addStockMove(i,'count',Number(v),'ตรวจนับยอดจริง','');}
+function renderStockLedger(){
+  renderMoveOptions();const box=$("stock-ledger-list");if(!box)return;
+  const list=stockMoves.slice(0,80);const labels={receive:'รับเข้า',issue:'เบิกออก',count:'ตรวจนับ',adjust:'ปรับยอด',production:'ตัดสต็อกผลิต'};
+  box.innerHTML=list.length?list.map(m=>{const d=Number(m.delta)||0;return `<div class="ledger-row"><div><b>${esc(m.item||'วัตถุดิบ')}</b> · ${labels[m.type]||'เคลื่อนไหว'}<small>${new Date(m.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}${m.user?' · '+esc(m.user):''}${m.note?' · '+esc(m.note):''}<br>ก่อน ${fmt(Number(m.before)||0)} → หลัง ${fmt(Number(m.after)||0)} ${esc(m.unit||'')}</small></div><div class="ledger-delta ${d>=0?'plus':'minus'}">${d>0?'+':''}${fmt(d)}<small>${esc(m.unit||'')}</small></div></div>`}).join(''):'<div class="ledger-empty">ยังไม่มีประวัติรับเข้า เบิกออก หรือตรวจนับ</div>';
+}
+function exportStockLedger(){
+  const rows=[['วันเวลา','วัตถุดิบ','ประเภท','ส่วนต่าง','ยอดก่อน','ยอดหลัง','หน่วย','ผู้บันทึก','หมายเหตุ'],...stockMoves.map(m=>[new Date(m.at).toLocaleString('th-TH'),m.item,m.type,m.delta,m.before,m.after,m.unit,m.user,m.note])];
+  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stock-ledger-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
 function stEdit(i, k, v) {
-  stock[i][k] = (k === "qty" || k === "par") ? (v === "" ? "" : parseFloat(v)) : v;
+  if(k === 'qty') return; stock[i][k] = (k === "par") ? (v === "" ? "" : parseFloat(v)) : v;
   const r = $("sr" + i); if (r) r.classList.toggle("low", isLow(stock[i]));
   saveStock(true); renderOrder();
 }
-function addStock() { stock.push({ name: "", qty: "", par: "", unit: "", orderQty: "", checked: false }); saveStock(true); renderStock(); }
+function addStock() { stock.push({ id:"stk_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6), name: "", qty: "", par: "", unit: "กรัม", orderQty: "", checked: false }); saveStock(true); renderStock(); }
 function delStock(i) { stock.splice(i, 1); saveStock(true); renderStock(); }
 
 function importFromRecipes() {
@@ -1085,7 +1445,7 @@ function importFromRecipes() {
   let n = 0;
   Object.values(getSaved()).forEach(d => (Array.isArray(d) ? d : d.rows || []).forEach(r => {
     const nm = (r.name || "").trim();
-    if (nm && !have.has(nm)) { have.add(nm); stock.push({ name: nm, qty: "", par: "", unit: "กรัม", orderQty: "", checked: false }); n++; }
+    if (nm && !have.has(nm)) { have.add(nm); stock.push({ id:"stk_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6), name: nm, qty: "", par: "", unit: "กรัม", orderQty: "", checked: false }); n++; }
   }));
   if (!n) return toast("ไม่มีวัตถุดิบใหม่ให้ดึงจากสูตร");
   saveStock(true); renderStock(); toast("เพิ่ม " + n + " รายการจากสูตรแล้ว");
@@ -1099,7 +1459,7 @@ function renderOrder() {
     <b>สั่ง ${fmt(sNum(x.it.par) - sNum(x.it.qty))} ${esc(x.it.unit || "")}</b><button onclick="received(${x.i})">รับของแล้ว</button></div>`).join("")
     : '<div class="okbox">✅ ของพอทุกรายการ ยังไม่ต้องสั่งเพิ่ม</div>';
 }
-function received(i) { stock[i].qty = stock[i].par; stock[i].orderQty = ""; saveStock(true); renderStock(); }
+function received(i) { const it=stock[i]; if(!it)return; const q=prompt(`จำนวนที่รับเข้าจริง (${it.unit||"หน่วย"})`,String(Math.max(0,sNum(it.par)-sNum(it.qty)))); if(q===null||q.trim()===""||!Number.isFinite(Number(q))||Number(q)<=0)return; if(addStockMove(i,"receive",Number(q),"รับของตามรายการสั่งซื้อ","")){it.orderQty="";saveStock(true);renderStock();} }
 
 function orderText() {
   const l = orderList();
@@ -1364,10 +1724,10 @@ ywIds.forEach(k=>{const el=$("yw-"+k);if(el)el.addEventListener("input",ywCalcUi
 $("yw-date").value=new Date().toISOString().slice(0,10);
 
 /* ===== สำรอง/กู้คืนข้อมูล ===== */
-function exportBackup(){const data={version:3,exportedAt:new Date().toISOString(),recipes:getSaved(),stock:stock,cats:cats,colors:fieldColors,highlight:rowHl,yieldWaste:ywRecords()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="kitchen-recipe-stock-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("สร้างไฟล์สำรองแล้ว");}
-function importBackup(input){const f=input.files&&input.files[0];input.value="";if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=="object"||(!d.recipes&&!Array.isArray(d.stock)))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("นำเข้าข้อมูลสำรองหรือไม่? รายการที่ไม่มีในไฟล์สำรองจะยังอยู่ ส่วนรายการชื่อซ้ำจะถูกแทนที่ด้วยข้อมูลในไฟล์"))return;if(d.recipes&&typeof d.recipes==="object"){const cur=normLocal(getSaved());Object.keys(d.recipes).forEach(n=>{const v=d.recipes[n];cur[n]=Array.isArray(v)?{rows:v,ratio:1,at:Date.now()}:Object.assign({},v,{at:Date.now()});});localStorage.setItem(KEY,JSON.stringify(cur));Object.keys(d.recipes).forEach(syncPush);}if(Array.isArray(d.stock)){d.stock.forEach(x=>{const it=Object.assign({orderQty:"",checked:false},x),nm=(it.name||"").trim(),ex=nm&&stock.find(y=>(y.name||"").trim()===nm);if(ex)Object.assign(ex,it);else stock.push(it);});saveStock(true);}if(Array.isArray(d.cats)){d.cats.forEach(c=>{if(!c||!/^[A-Za-z0-9_-]+$/.test(c.id||"")||!okHex(c.color))return;const e=cats.find(x=>x.id===c.id);if(e){e.name=String(c.name||"");e.color=c.color;}else cats.push({id:c.id,name:String(c.name||""),color:c.color});});saveStock(true);}if(d.colors&&typeof d.colors==="object"){fieldColors=Object.assign({},COLOR_DEFAULTS,d.colors);localStorage.setItem(COLOR_KEY,JSON.stringify(fieldColors));}if(d.highlight&&typeof d.highlight==="object"){rowHl=Object.assign({},HL_DEFAULT,d.highlight);try{localStorage.setItem(HL_KEY,JSON.stringify(rowHl));}catch(e){}applyRowHl();loadRowHlUi();}if(Array.isArray(d.yieldWaste)){const cur=ywRecords(),byId=new Map(cur.map(x=>[x.id,x]));d.yieldWaste.forEach(x=>{if(x&&x.id)byId.set(x.id,x);});try{localStorage.setItem(YW_KEY,JSON.stringify(Array.from(byId.values())));}catch(e){}}updateList();renderStock();applyAllColors();ywRender();toast("นำเข้าข้อมูลสำรองแล้ว");}catch(e){alert("นำเข้าไม่สำเร็จ: "+e.message);}};reader.readAsText(f);}
+function exportBackup(){const data={version:3,exportedAt:new Date().toISOString(),recipes:getSaved(),stock:stock,stockMoves:stockMoves,productions:productionHistory,cats:cats,colors:fieldColors,highlight:rowHl,yieldWaste:ywRecords()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="kitchen-recipe-stock-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("สร้างไฟล์สำรองแล้ว");}
+function importBackup(input){const f=input.files&&input.files[0];input.value="";if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||typeof d!=="object"||(!d.recipes&&!Array.isArray(d.stock)))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("นำเข้าข้อมูลสำรองหรือไม่? รายการที่ไม่มีในไฟล์สำรองจะยังอยู่ ส่วนรายการชื่อซ้ำจะถูกแทนที่ด้วยข้อมูลในไฟล์"))return;if(d.recipes&&typeof d.recipes==="object"){const cur=normLocal(getSaved());Object.keys(d.recipes).forEach(n=>{const v=d.recipes[n];cur[n]=Array.isArray(v)?{rows:v,ratio:1,at:Date.now()}:Object.assign({},v,{at:Date.now()});});localStorage.setItem(KEY,JSON.stringify(cur));Object.keys(d.recipes).forEach(syncPush);}if(Array.isArray(d.stock)){d.stock.forEach(x=>{const it=Object.assign({orderQty:"",checked:false},x),nm=(it.name||"").trim(),ex=nm&&stock.find(y=>(y.name||"").trim()===nm);if(ex)Object.assign(ex,it);else stock.push(it);});saveStock(true);}if(Array.isArray(d.stockMoves)){const ids=new Set(stockMoves.map(x=>x.id));d.stockMoves.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){stockMoves.push(x);ids.add(x.id);}});saveStock(true);}if(Array.isArray(d.cats)){d.cats.forEach(c=>{if(!c||!/^[A-Za-z0-9_-]+$/.test(c.id||"")||!okHex(c.color))return;const e=cats.find(x=>x.id===c.id);if(e){e.name=String(c.name||"");e.color=c.color;}else cats.push({id:c.id,name:String(c.name||""),color:c.color});});saveStock(true);}if(Array.isArray(d.productions)){const ids=new Set(productionHistory.map(x=>x.id));d.productions.forEach(x=>{if(x&&x.id&&!ids.has(x.id)){productionHistory.push(x);ids.add(x.id);}});saveStock(true);}if(d.colors&&typeof d.colors==="object"){fieldColors=Object.assign({},COLOR_DEFAULTS,d.colors);localStorage.setItem(COLOR_KEY,JSON.stringify(fieldColors));}if(d.highlight&&typeof d.highlight==="object"){rowHl=Object.assign({},HL_DEFAULT,d.highlight);try{localStorage.setItem(HL_KEY,JSON.stringify(rowHl));}catch(e){}applyRowHl();loadRowHlUi();}if(Array.isArray(d.yieldWaste)){const cur=ywRecords(),byId=new Map(cur.map(x=>[x.id,x]));d.yieldWaste.forEach(x=>{if(x&&x.id)byId.set(x.id,x);});try{localStorage.setItem(YW_KEY,JSON.stringify(Array.from(byId.values())));}catch(e){}}updateList();renderStock();renderStockLedger();applyAllColors();ywRender();toast("นำเข้าข้อมูลสำรองแล้ว");}catch(e){alert("นำเข้าไม่สำเร็จ: "+e.message);}};reader.readAsText(f);}
 
-renderStock(); applyAllColors();
+renderStock(); renderStockLedger(); renderProductionHistory(); applyAllColors(); updateProductionSummary();
 
  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   let refreshing = false;
@@ -1485,6 +1845,7 @@ function syncDelete(name) {
 
 $("list").addEventListener("input", () => { dirty = true; });
 dirty = false; applyAllColors();
+showTab("home");
 $("pg-settings").insertBefore($("synccard"), $("pg-settings").firstChild);
 window.addEventListener("online", () => { if (syncCfg.url && syncCfg.team && !es) connectSync(); });
 try { const c = JSON.parse(localStorage.getItem("sync_cfg") || "{}"); if (c.url && c.team) { $("sync-url").value = c.url; $("sync-team").value = c.team; connectSync(); } } catch (e) {}
