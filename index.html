@@ -320,7 +320,9 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
 (function () {
   if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
   const marker = "ss_sw_recovery_20261216";
-  try { if (sessionStorage.getItem(marker) === "done") return; } catch (_) {}
+  let canMark = true;
+  try { if (sessionStorage.getItem(marker) === "done") return; }
+  catch (_) { canMark = false; }
   navigator.serviceWorker.getRegistrations().then(async function (regs) {
     const base = new URL("./", location.href).href;
     const own = regs.filter(function (reg) {
@@ -330,7 +332,10 @@ button.b{border-radius:11px;padding:10px 12px;font-size:13px}.save{background:va
     const controllerIsOurs = !!(navigator.serviceWorker.controller &&
       /\/sw\.js(?:\?|$)/.test(navigator.serviceWorker.controller.scriptURL || ""));
     if (!own.length && !controllerIsOurs) return;
-    try { sessionStorage.setItem(marker, "done"); } catch (_) {}
+    if (canMark) {
+      try { sessionStorage.setItem(marker, "done"); }
+      catch (_) { return; } // ถ้าจำ marker ไม่ได้ ห้าม reload วนซ้ำ
+    }
     await Promise.all(own.map(function (reg) { return reg.unregister(); }));
     if ("caches" in window) {
       const keys = await caches.keys();
@@ -2044,12 +2049,21 @@ function importStockXlsx(input){
 }
 const BUTTON_LABEL_KEY="button_labels_v1";
 let buttonLabels={};try{buttonLabels=JSON.parse(localStorage.getItem(BUTTON_LABEL_KEY)||"{}");}catch(e){}
-function prepareButtonLabels(){
-  document.querySelectorAll("button").forEach((b,i)=>{
+function prepareButtonLabels(root=document, refresh=true){
+  // ประมวลผลเฉพาะปุ่มในส่วนที่เพิ่งสร้าง ลดการสแกน DOM ทั้งหน้า
+  const buttons=[];
+  if(root && root.nodeType===1 && root.matches && root.matches("button")) buttons.push(root);
+  if(root && root.querySelectorAll) buttons.push(...root.querySelectorAll("button"));
+  buttons.forEach(b=>{
     const textNodes=[...b.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE&&n.nodeValue.trim());
     if(!b.querySelector("[data-label-text]")){
-      if(textNodes.length){const n=textNodes[0],sp=document.createElement("span");sp.dataset.labelText="1";sp.textContent=n.nodeValue.trim();b.replaceChild(sp,n);}
-      else if(!b.children.length&&b.textContent.trim()){const sp=document.createElement("span");sp.dataset.labelText="1";sp.textContent=b.textContent.trim();b.textContent="";b.appendChild(sp);}
+      if(textNodes.length){
+        const n=textNodes[0],sp=document.createElement("span");
+        sp.dataset.labelText="1";sp.textContent=n.nodeValue.trim();b.replaceChild(sp,n);
+      } else if(!b.children.length&&b.textContent.trim()){
+        const sp=document.createElement("span");
+        sp.dataset.labelText="1";sp.textContent=b.textContent.trim();b.textContent="";b.appendChild(sp);
+      }
     }
     const label=b.querySelector(":scope > [data-label-text]");if(!label)return;
     const original=label.dataset.originalLabel||(label.dataset.originalLabel=label.textContent.trim());
@@ -2059,7 +2073,7 @@ function prepareButtonLabels(){
     const desired=buttonLabels[key]!=null?buttonLabels[key]:original;
     if(label.textContent!==desired)label.textContent=desired;
   });
-  refreshButtonLabelSelect();
+  if(buttons.length && refresh) refreshButtonLabelSelect();
 }
 function refreshButtonLabelSelect(){
   const sel=$("button-label-select");if(!sel)return;const prev=sel.value,opts=[];
@@ -2139,7 +2153,30 @@ function addExcelColumn(){const sh=excelSheet();if(!sh)return;const d=excelRange
 function exportExcelWorkbook(){if(!excelBook?.sheets?.length)return alert("ยังไม่มีแม่แบบ Excel");if(!window.XLSX)return alert("โหลดเครื่องมือ Excel ไม่สำเร็จ");try{const wb=XLSX.utils.book_new();excelBook.sheets.forEach(sh=>{const ws={};Object.entries(sh.cells||{}).forEach(([a,c])=>{const o={t:c.t||((typeof c.v==="number")?"n":"s"),v:c.v??""};if(c.f)o.f=c.f;if(c.z)o.z=c.z;if(c.s)o.s=c.s;ws[a]=o;});ws["!merges"]=(sh.merges||[]).map(m=>({s:m.s,e:m.e}));ws["!cols"]=(sh.cols||[]).map(x=>x||{});ws["!rows"]=(sh.rows||[]).map(x=>x||{});ws["!ref"]=sh.ref||(()=>{const d=excelRange(sh);return"A1:"+excelEncode(d.rows-1,d.cols-1);})();XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31)||"Sheet");});XLSX.writeFile(wb,"Ss_Excel_Template_"+new Date().toISOString().slice(0,10)+".xlsx",{cellStyles:true});excelStatus("ส่งออกไฟล์ Excel แล้ว · ตรวจสอบรูปแบบและสูตรใน Excel อีกครั้งก่อนใช้งานจริง");}catch(e){alert("ส่งออก Excel ไม่สำเร็จ: "+(e.message||e));}}
 
 prepareButtonLabels();
-const buttonLabelObserver=new MutationObserver(()=>prepareButtonLabels());
+// ติดตามเฉพาะปุ่มที่ถูกเพิ่มใหม่ และรวมงานเป็นหนึ่งรอบต่อเฟรม
+// ป้องกันการสแกนปุ่มทั้งหน้าเมื่อมีการเรนเดอร์รายการ/รับข้อมูล Firebase
+let buttonLabelFrame=0;
+const buttonLabelObserver=new MutationObserver(records=>{
+  const roots=[];
+  for(const record of records){
+    for(const node of record.addedNodes){
+      if(node && node.nodeType===Node.ELEMENT_NODE) roots.push(node);
+    }
+  }
+  if(!roots.length || buttonLabelFrame) return;
+  buttonLabelFrame=requestAnimationFrame(()=>{
+    buttonLabelFrame=0;
+    const seen=new Set();
+    roots.forEach(root=>{
+      if(root.matches && root.matches("button")) seen.add(root);
+      if(root.querySelectorAll) root.querySelectorAll("button").forEach(b=>seen.add(b));
+    });
+    if(seen.size){
+      seen.forEach(b=>prepareButtonLabels(b,false));
+      refreshButtonLabelSelect();
+    }
+  });
+});
 buttonLabelObserver.observe(document.body,{childList:true,subtree:true});
 
 dirty = false; applyAllColors();
